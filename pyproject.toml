@@ -48,6 +48,8 @@ select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
 ignore = [
     "S101",   # asserts are fine in tests
     "RUF001", # unicode in strings (–, …) is intentional in user-facing text
+    "RUF002", # …and in docstrings
+    "RUF003", # …and in comments
     "B008",   # FastAPI Depends() in defaults is the documented pattern
 ]
 
@@ -56,6 +58,7 @@ ignore = [
 "eval/**" = ["S311", "E501"]
 "app/seed.py" = ["S105", "E501"]
 "app/mocks.py" = ["E501", "S311"]
+"migrations/versions/**" = ["E501"]
 
 [tool.mypy]
 python_version = "3.12"
