@@ -233,6 +233,8 @@ class Report(Base):
     version: Mapped[int] = mapped_column(Integer)
     title: Mapped[str] = mapped_column(String(500))
     markdown: Mapped[str] = mapped_column(Text)
+    # [{heading, kind, paragraphs: [[{text, claim_id, cites: [source number]}]]}]
+    body: Mapped[list[dict[str, Any]]] = mapped_column(JSONType, default=list)
     # [{id, section, text, notes: [num], support: supported|partial|unsupported|null, reason}]
     claims: Mapped[list[dict[str, Any]]] = mapped_column(JSONType, default=list)
     citations: Mapped[dict[str, list[int]]] = mapped_column(JSONType, default=dict)
