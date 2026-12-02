@@ -213,7 +213,7 @@ def decide_plan(
     user: User = Depends(auth.require_analyst),
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
-    run = db.scalar(select(Run).where(Run.id == run_id).with_for_update())
+    run = db.scalar(select(Run).where(Run.id == run_id).with_for_update(of=Run))
     if run is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "We couldn't find that run.")
     if run.status != "awaiting_plan_approval":
@@ -304,7 +304,7 @@ def decide_report(
     user: User = Depends(auth.require_reviewer),
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
-    run = db.scalar(select(Run).where(Run.id == run_id).with_for_update())
+    run = db.scalar(select(Run).where(Run.id == run_id).with_for_update(of=Run))
     if run is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "We couldn't find that run.")
     if run.status != "awaiting_report_approval":
@@ -334,6 +334,9 @@ def decide_report(
                 )
             )
         run.status = "approved"
+        report.status = "approved"
+        report.approved_by = user.id
+        report.approved_at = datetime.now(UTC)
     elif body.action == "request_changes":
         if not body.comment.strip():
             raise HTTPException(
@@ -343,6 +346,7 @@ def decide_report(
         run.status = "writing"
     else:
         report.human_comment = body.comment.strip() or None
+        report.status = "rejected"
         run.status = "rejected"
         db.add(
             AuditEvent(

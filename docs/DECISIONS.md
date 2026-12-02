@@ -21,6 +21,13 @@ Short entries: "chose X over Y because Z". Newest last within each section.
 - **PyYAML** for `eval/topics.yaml`: the SPEC names a YAML file.
 - **Roles as a Postgres `text[]` on users over a single role column**: SPEC lets the demo user hold every role; admin implies all roles.
 - **`cancelled` added to the run statuses**: SPEC lets the human cancel at checkpoint 1; none of the listed statuses fits.
+- **Researcher concurrency gated by a semaphore in the node, not LangGraph's `max_concurrency`**: `max_concurrency` limits the same executor that saves finished tasks' checkpoint writes, so with every slot busy a finished researcher's result stayed unsaved and was redone after a crash (found by the kill test). The semaphore keeps `RESEARCH_CONCURRENCY` while saves happen at once.
+- **Checkpoint durability `sync`**: each step and each finished task is persisted before the graph moves on; the extra write latency is negligible next to LLM calls.
+- **API marks the report approved/rejected at decision time; the graph then closes the run**: exports and the library work the moment a reviewer approves, even if the worker is asleep (Render free).
+- **Partial reports are built without an LLM call** (notes grouped by sub-question): the cost or call budget may be the limit that was hit.
+- **Reviewer routing**: unsupported claims → writer (with the failing claims and reasons); otherwise an uncovered sub-question with no evidence, or fewer than `MIN_DISTINCT_DOMAINS` domains → another research round for those sub-questions excluding domains already used; otherwise → human. Each route uses one of `MAX_REVISION_LOOPS`.
+- **Mocks plant two problems in every first draft** (a claim its note doesn't support and a citation to a note that doesn't exist): every test and e2e run exercises citation dropping, the reviewer and the revision loop. Mock sources use reserved `.example` domains so they can't pass for real research.
+- **M2–M4 built on one branch**: the milestone plan asked for stub nodes in M2, but stubs would have been thrown away a few hours later; the graph, durability test and real agents landed together with tests for each milestone's "done when".
 
 ## Graph versions
 | Version | Change | Paused runs from the previous version |
