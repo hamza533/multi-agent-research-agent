@@ -63,6 +63,8 @@ class Settings(BaseSettings):
     demo_mode: bool = False
     demo_daily_runs: int = Field(default=3, ge=0)
     demo_email_allowlist: str = ""
+    demo_daily_cost_usd: Decimal = Decimal("1.00")
+    demo_runs_per_ip_hour: int = Field(default=2, ge=1)
     eval_auto_approve: bool = False
 
     # Retention

@@ -1,0 +1,28 @@
+# Decisions
+
+Short entries: "chose X over Y because Z". Newest last within each section.
+
+## Stack
+- **LangGraph over hand-written orchestration (or CrewAI/AutoGen)**: shared state, `Send` fan-out with a concurrency limit, conditional revision loops and durable `interrupt()` checkpoints out of the box; building those by hand is a framework of our own. (SPEC 4)
+- **`langgraph-checkpoint-postgres` over an in-memory or SQLite checkpointer**: runs wait hours for a human and must survive restarts and crashes, in the Postgres we already run.
+- **Checkpoint tables created by an Alembic migration (0002 runs `PostgresSaver.setup()`) over calling `setup()` at startup**: CONVENTIONS forbids creating tables at runtime; a migration also upgrades them when the package is bumped.
+- **Graph state holds IDs, the app tables hold the data** (notes, sources, reports): checkpoints stay small, the UI and library read normal tables, and retention purge is plain SQL.
+- **Gemini through `langchain-google-genai` (`ChatGoogleGenerativeAI.with_structured_output`) over the raw REST API**: the SPEC asks for LangGraph-compatible bindings, and the Langfuse LangChain callback then traces every generation with tokens. Still wrapped by `app/llm.py`, so a provider swap changes one file.
+- **Default model `gemini-3.6-flash`**: Gemini 2.5 Flash is retired for new keys (seen on the sibling invoice project, 2026-11); 3.6 Flash is the current Flash model with structured output. Set in `.env` (`LLM_MODEL`).
+- **Postgres-backed global LLM rate limiter (`rate_slots`) over an in-process token bucket**: the free tier's per-minute limit is per key, so it must hold across the API's embedded worker and any separate workers.
+- **Tavily `search` + `extract` through `tavily-python`**: clean text, domain include/exclude and time filters, no scrapers to maintain. Called only from `app/search.py` with timeouts and retries.
+- **Researcher as a fixed tool loop (search → extract → note) over free-form LLM tool calling**: predictable cost and call count under a ~10 RPM free tier, and every tool call is still a traced span. The LLM decides what to note (the `note` tool's arguments, as structured output); code decides what to search and fetch.
+- **A note's quote must appear verbatim in the extracted page**: cheap, strong guard against invented evidence, and the reviewer judges claims against these quotes only.
+- **SSE via a plain `StreamingResponse` polling `run_events` over `sse-starlette`**: under 50 lines, works across processes (events come from the worker) and replays from the table on reconnect.
+- **Event `seq` from a row-locked counter on `runs` over `max(seq)+1`**: parallel researchers emit at the same time; the counter can't produce duplicates.
+- **Email address check with a small regex over `email-validator`**: recipients are admin-provided or allow-listed; SMTP rejects anything malformed. One less dependency.
+- **PDFs rendered on demand (WeasyPrint) over storing them**: keeps the API stateless with no object storage to run; a PDF renders in well under a second. `reports.pdf_path` stays in the schema (SPEC 6) for a production profile that wants to cache PDFs in Blob Storage.
+- **`markdown-it-py` for Markdown → HTML (PDF and email)**: CommonMark, HTML input disabled, so report text can't inject markup into the PDF.
+- **PyYAML** for `eval/topics.yaml`: the SPEC names a YAML file.
+- **Roles as a Postgres `text[]` on users over a single role column**: SPEC lets the demo user hold every role; admin implies all roles.
+- **`cancelled` added to the run statuses**: SPEC lets the human cancel at checkpoint 1; none of the listed statuses fits.
+
+## Graph versions
+| Version | Change | Paused runs from the previous version |
+|---|---|---|
+| 1 | Initial graph: planner → plan_review → researchers → writer ⇄ reviewer → report_review → finalize / partial_report | – |

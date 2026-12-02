@@ -11,7 +11,10 @@ config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-target_metadata = None
+from app import models  # noqa: E402,F401  (registers the tables on Base.metadata)
+from app.db import Base  # noqa: E402
+
+target_metadata = Base.metadata
 
 
 def url() -> str:
