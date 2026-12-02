@@ -10,7 +10,7 @@ from fastapi.responses import StreamingResponse
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app import auth, demo, events, jobs, tracing
+from app import auth, budget, demo, events, jobs, tracing
 from app.config import get_settings
 from app.db import get_db
 from app.graph.version import GRAPH_VERSION
@@ -180,7 +180,7 @@ def run_detail(
         "llm_calls": run.llm_calls,
         "search_calls": run.search_calls,
         "extract_calls": run.extract_calls,
-        "active_seconds": run.active_seconds,
+        "active_seconds": round(budget.active_minutes(run) * 60, 1),
         "partial_reason": run.partial_reason,
         "error": run.error,
         "trace_url": tracing.trace_url(run.langfuse_trace_id),

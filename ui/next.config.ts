@@ -45,6 +45,8 @@ const nextConfig: NextConfig = {
   output: "standalone",
   reactStrictMode: true,
   poweredByHeader: false,
+  // Gzip would buffer Server-Sent Events proxied through the /api rewrite; the host compresses.
+  compress: false,
   async rewrites() {
     return [{ source: "/api/:path*", destination: `${apiUrl}/:path*` }];
   },
