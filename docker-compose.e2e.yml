@@ -1,0 +1,20 @@
+# Overrides for the Playwright end-to-end test (`make e2e`, CI): mocked LLM and Tavily so the
+# test never needs keys or spends credits, and mock search slowed down a little so the live view
+# shows researchers queued and working.
+services:
+  api:
+    environment:
+      LLM_PROVIDER: mock
+      SEARCH_PROVIDER: mock
+      LLM_MAX_RPM: "600"
+      MOCK_SEARCH_DELAY_SECONDS: "0.3"
+      LANGFUSE_PUBLIC_KEY: ""
+      LANGFUSE_SECRET_KEY: ""
+  worker:
+    environment:
+      LLM_PROVIDER: mock
+      SEARCH_PROVIDER: mock
+      LLM_MAX_RPM: "600"
+      MOCK_SEARCH_DELAY_SECONDS: "0.3"
+      LANGFUSE_PUBLIC_KEY: ""
+      LANGFUSE_SECRET_KEY: ""
