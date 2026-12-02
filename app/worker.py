@@ -38,7 +38,7 @@ Handler = Callable[[dict[str, Any]], None]
 # kind -> "module:function"; imported lazily so the API process doesn't load LangGraph at import.
 HANDLERS: dict[str, str] = {
     "run_graph": "app.graph.runner:handle_job",
-    "deliver_email": "app.email:handle_job",
+    "deliver_email": "app.mailer:handle_job",
 }
 
 
@@ -57,7 +57,7 @@ def _on_dead(kind: str, payload: dict[str, Any], error: str) -> None:
             events.emit(payload["run_id"], "error", {"reason": error[:300]})
             events.set_status(payload["run_id"], "failed", error=error[:2000])
         elif kind == "deliver_email":
-            from app.email import mark_failed
+            from app.mailer import mark_failed
 
             mark_failed(int(payload["delivery_id"]), error)
     except Exception:
