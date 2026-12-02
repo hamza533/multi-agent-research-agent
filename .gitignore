@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Next.js
+node_modules/
+ui/.next/
+ui/out/
+ui/test-results/
+ui/playwright-report/
+ui/blob-report/
+*.tsbuildinfo
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+*service-account*.json
+
+# Local data
+data/
+uploads/
+
+# Tool-specific folders (CONVENTIONS 3a)
+.claude/
+.cursor/
+.codex/
+.gemini/
+.agent/
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
