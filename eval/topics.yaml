@@ -1,0 +1,64 @@
+# 15 evaluation topics (SPEC 8), mixed across report types. Public, non-sensitive subjects only:
+# free-tier Gemini data may be used by Google. Depth "quick" keeps a full eval inside the Tavily
+# free tier (about 8 credits per topic).
+topics:
+  - id: eu-ai-act-saas
+    topic: "EU AI Act obligations for small SaaS companies"
+    report_type: overview
+    focus: "Founders of a 20-person B2B SaaS selling into the EU"
+  - id: vector-db-comparison
+    topic: "Comparison of open-source vector databases for a mid-size SaaS in 2026"
+    report_type: comparison
+    focus: "CTO choosing between pgvector, Qdrant, Milvus and Weaviate"
+  - id: heat-pumps-uk
+    topic: "Market scan of residential heat pumps in the UK"
+    report_type: market_scan
+    focus: "A product manager at an installer marketplace"
+  - id: passkeys-adoption
+    topic: "Adoption of passkeys for consumer web logins"
+    report_type: overview
+    focus: "Security lead at a consumer app"
+  - id: llm-eval-frameworks
+    topic: "Comparison of open-source LLM evaluation frameworks"
+    report_type: comparison
+    focus: "ML team picking an evaluation tool for RAG applications"
+  - id: ev-charging-europe
+    topic: "Market scan of public EV charging networks in Europe"
+    report_type: market_scan
+    focus: "Strategy team at a utility"
+  - id: four-day-week
+    topic: "Evidence from four-day work week trials"
+    report_type: overview
+    focus: "HR director considering a pilot"
+  - id: postgres-hosting
+    topic: "Comparison of managed PostgreSQL hosting options for startups"
+    report_type: comparison
+    focus: "A two-person engineering team on a budget"
+  - id: vertical-farming
+    topic: "Market scan of vertical farming companies"
+    report_type: market_scan
+    focus: "An investor screening agtech"
+  - id: wcag-22
+    topic: "What changed in WCAG 2.2 and what it means for web teams"
+    report_type: overview
+    focus: "Front-end team lead"
+  - id: observability-tools
+    topic: "Comparison of open-source observability stacks: Grafana LGTM vs SigNoz vs OpenObserve"
+    report_type: comparison
+    focus: "Platform team replacing a paid APM"
+  - id: ai-coding-assistants
+    topic: "Market scan of AI coding assistants for enterprises"
+    report_type: market_scan
+    focus: "Engineering VP preparing a procurement shortlist"
+  - id: right-to-repair
+    topic: "Right-to-repair laws for consumer electronics in the EU and US"
+    report_type: overview
+    focus: "Policy analyst at a consumer-electronics brand"
+  - id: static-site-generators
+    topic: "Comparison of static site generators for documentation sites"
+    report_type: comparison
+    focus: "Developer-relations team"
+  - id: cyber-insurance-smb
+    topic: "Market scan of cyber insurance for small businesses"
+    report_type: market_scan
+    focus: "Owner of a 30-person accounting firm"
