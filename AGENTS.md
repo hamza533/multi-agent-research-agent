@@ -32,11 +32,12 @@ app/
   events.py      run events (SSE replay)    export.py  Markdown + WeasyPrint PDF   email.py  SMTP
   auth.py        users, Argon2, session cookies, CSRF, roles     demo.py  demo guards + retention purge
   mocks.py       deterministic LLM + Tavily fixtures for tests, CI, e2e and keyless demos
+  seed.py / examples.py   `make seed`: demo user + example gallery (sample_data/examples/*.json)
 migrations/      Alembic (0002 creates the LangGraph checkpoint tables)
 tests/           pytest (unit + integration on real Postgres, mocked LLM/Tavily)
-eval/            topics.yaml, planted/ (10 drafts with planted errors), run.py, results.{md,json}
+eval/            topics.yaml, planted.yaml (10 drafts with planted errors), run.py, cache/, results.{md,json}
 ui/              Next.js App Router + TypeScript + shadcn/ui + Tailwind; e2e/ = Playwright
-deploy/azure/    Bicep production profile (validated in CI, not deployed)
+deploy/azure/    Bicep production profile (validated in CI, not deployed); render.yaml + docs/deploy.md = free demo
 docs/            SPEC, CONVENTIONS, PROGRESS, DECISIONS, architecture, api, ui/
 ```
 

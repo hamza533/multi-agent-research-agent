@@ -1,0 +1,81 @@
+# Render Blueprint for the free public demo (CONVENTIONS section 9, docs/deploy.md).
+# One Docker web service on the free plan running the API with the worker embedded
+# (WORKER_MODE=embedded: Render's free plan has no background workers). Postgres is Neon (free),
+# the UI is Vercel (Hobby). The image CMD runs `alembic upgrade head` before uvicorn, so
+# migrations apply on every deploy. Free instances sleep when idle (~40 s cold start); a run that
+# was in progress resumes from its last checkpoint when the service wakes up.
+#
+# Variables marked `sync: false` are entered in the Render dashboard on the first Blueprint sync
+# and are never stored in git.
+services:
+  - type: web
+    name: scout-research-api
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      # --- Demo mode ---
+      - key: PORT
+        value: "8000"
+      - key: WORKER_MODE
+        value: embedded
+      - key: DEMO_MODE
+        value: "true"
+      - key: DEMO_DAILY_RUNS
+        value: "3"
+      - key: DEMO_DAILY_COST_USD
+        value: "1.00"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: SEARCH_PROVIDER
+        value: tavily
+      - key: LLM_MODEL
+        value: gemini-3.6-flash
+      - key: LLM_MAX_RPM
+        value: "8"
+      - key: RESEARCH_CONCURRENCY
+        value: "2"
+      - key: MAX_RUN_COST_USD
+        value: "0.50"
+      - key: RUN_RETENTION_DAYS
+        value: "30"
+      - key: JOB_LEASE_SECONDS
+        value: "120"
+      - key: SESSION_SECRET
+        generateValue: true
+
+      # --- Set in the dashboard (secrets / per-deployment values) ---
+      - key: DATABASE_URL # Neon: postgresql://user:pass@host/db?sslmode=require
+        sync: false
+      - key: ALLOWED_ORIGINS # the Vercel domain, e.g. https://scout-research.vercel.app
+        sync: false
+      - key: PUBLIC_UI_URL # same as above
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: LANGFUSE_PUBLIC_KEY
+        sync: false
+      - key: LANGFUSE_SECRET_KEY
+        sync: false
+      - key: LANGFUSE_HOST
+        sync: false
+      - key: DEMO_EMAIL_ALLOWLIST # the only address(es) demo reports may be emailed to
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: SENTRY_DSN
+        sync: false
