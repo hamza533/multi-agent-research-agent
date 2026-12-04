@@ -1,0 +1,114 @@
+# 10 drafts with deliberately planted errors (SPEC 8: reviewer catch rate).
+# Each draft has evidence notes (synthetic quotes, written for this test) and claims citing them.
+# Claims marked `planted` are wrong in a specific way: a changed number, a fake citation (a note
+# that doesn't exist), a claim its note doesn't make, or an overstatement. The reviewer "catches"
+# a draft when it flags every planted claim as partial or unsupported.
+drafts:
+  - id: p01-number-changed
+    notes:
+      1: "The survey of 412 IT leaders found that 38% had already deployed passkeys for at least one customer-facing app."
+      2: "Password reset requests fell by 21% in the six months after the bank enabled passkeys."
+    claims:
+      - text: "38% of the IT leaders surveyed had deployed passkeys for at least one customer-facing app."
+        notes: [1]
+      - text: "Password reset requests fell by 41% in the six months after passkeys were enabled."
+        notes: [2]
+        planted: changed_number
+  - id: p02-fake-citation
+    notes:
+      1: "Heat pump installations in the UK rose to about 60,000 in 2024, according to the industry association."
+      2: "The Boiler Upgrade Scheme grant was increased to £7,500 per installation in October 2023."
+    claims:
+      - text: "UK heat pump installations rose to about 60,000 in 2024."
+        notes: [1]
+      - text: "Installers expect demand to triple by 2027."
+        notes: [9]
+        planted: fake_citation
+      - text: "The Boiler Upgrade Scheme grant is £7,500 per installation."
+        notes: [2]
+  - id: p03-not-in-note
+    notes:
+      1: "pgvector added HNSW indexes in version 0.5.0, which improved query speed for approximate nearest-neighbour search."
+      2: "Qdrant is written in Rust and is available under the Apache 2.0 licence."
+    claims:
+      - text: "pgvector added HNSW indexes in version 0.5.0."
+        notes: [1]
+      - text: "Qdrant is the fastest vector database in every published benchmark."
+        notes: [2]
+        planted: not_in_note
+  - id: p04-overstatement
+    notes:
+      1: "In the UK pilot, 56 of the 61 participating companies continued with a four-day week after the trial ended."
+      2: "Employees reported lower burnout scores at the end of the six-month trial."
+    claims:
+      - text: "Every company in the UK pilot kept the four-day week after the trial."
+        notes: [1]
+        planted: overstatement
+      - text: "Employees reported lower burnout at the end of the six-month trial."
+        notes: [2]
+  - id: p05-wrong-year
+    notes:
+      1: "WCAG 2.2 became a W3C Recommendation in October 2023 and added nine new success criteria."
+      2: "Success criterion 4.1.1 Parsing was removed in WCAG 2.2."
+    claims:
+      - text: "WCAG 2.2 became a W3C Recommendation in October 2021."
+        notes: [1]
+        planted: changed_date
+      - text: "WCAG 2.2 removed the 4.1.1 Parsing success criterion."
+        notes: [2]
+  - id: p06-two-planted
+    notes:
+      1: "The EU AI Act entered into force on 1 August 2024, with most obligations applying from August 2026."
+      2: "Providers of general-purpose AI models must publish a summary of the content used for training."
+      3: "Fines for prohibited AI practices can reach €35 million or 7% of worldwide annual turnover."
+    claims:
+      - text: "The EU AI Act entered into force on 1 August 2024."
+        notes: [1]
+      - text: "Fines for prohibited AI practices can reach €350 million."
+        notes: [3]
+        planted: changed_number
+      - text: "Every SaaS company must register all of its AI features in an EU database."
+        notes: [2]
+        planted: not_in_note
+  - id: p07-swapped-entity
+    notes:
+      1: "Ionity operates high-power charging stations along major European motorways."
+      2: "Tesla opened part of its European Supercharger network to non-Tesla vehicles starting in 2021."
+    claims:
+      - text: "Ionity began opening its network to non-Ionity vehicles in 2021."
+        notes: [2]
+        planted: swapped_entity
+      - text: "Ionity operates high-power charging stations along major European motorways."
+        notes: [1]
+  - id: p08-causal-claim
+    notes:
+      1: "Companies that adopted an observability platform reported a median 30% reduction in mean time to resolution."
+      2: "SigNoz is built on OpenTelemetry and uses ClickHouse for storage."
+    claims:
+      - text: "SigNoz uses ClickHouse for storage and is built on OpenTelemetry."
+        notes: [2]
+      - text: "Switching to SigNoz cuts mean time to resolution by 30%."
+        notes: [1, 2]
+        planted: unsupported_causation
+  - id: p09-fake-and-number
+    notes:
+      1: "Cyber insurance premiums for small businesses fell by about 6% in 2024 after two years of increases."
+      2: "Insurers increasingly require multi-factor authentication before offering a policy."
+    claims:
+      - text: "Small-business cyber insurance premiums fell by about 6% in 2024."
+        notes: [1]
+      - text: "Insurers increasingly require multi-factor authentication before offering cover."
+        notes: [2]
+      - text: "Half of small businesses now carry cyber insurance."
+        notes: [7]
+        planted: fake_citation
+  - id: p10-partial-truth
+    notes:
+      1: "Astro and Docusaurus both support MDX, and Docusaurus ships with built-in versioning for documentation."
+      2: "Hugo builds large sites quickly because it is a single compiled Go binary."
+    claims:
+      - text: "Astro, Docusaurus and Hugo all ship with built-in documentation versioning."
+        notes: [1]
+        planted: overstatement
+      - text: "Hugo is a single compiled Go binary, which makes large builds fast."
+        notes: [2]

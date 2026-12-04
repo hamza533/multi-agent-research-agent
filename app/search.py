@@ -6,13 +6,17 @@
   (domain reputation, recency, relevance).
 """
 
+import hashlib
+import json
 import logging
+import os
 import random
 import re
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any, TypeVar
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
@@ -22,6 +26,7 @@ log = logging.getLogger(__name__)
 
 T = TypeVar("T")
 
+MAX_PAGE_CHARS = 12_000  # prompts see the first 6,000 (app/untrusted.py); keep a margin
 SEARCH_CREDITS = 1.0  # basic search
 EXTRACT_CREDITS_PER_5 = 1.0  # basic extract: 1 credit per 5 successful URLs
 
@@ -194,6 +199,32 @@ def with_retry(call: Callable[[], T], what: str, attempts: int = 3, base: float 
     raise ToolFailed(what)  # pragma: no cover
 
 
+def _cached(kind: str, request: Any, call: Callable[[], Any]) -> Any:
+    """With EVAL_CACHE_DIR set (make eval), Tavily responses are stored by a hash of the request
+    and replayed later, so committed results reproduce without spending credits."""
+    directory = os.environ.get("EVAL_CACHE_DIR")
+    if not directory:
+        return call()
+    key = hashlib.sha256(json.dumps([kind, request], sort_keys=True).encode()).hexdigest()
+    path = Path(directory) / "tavily" / f"{key}.json"
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    result = call()
+    if kind == "extract" and isinstance(result, dict):  # keep the committed cache small
+        result = {
+            "results": [
+                {
+                    "url": r.get("url"),
+                    "raw_content": str(r.get("raw_content") or "")[:MAX_PAGE_CHARS],
+                }
+                for r in result.get("results", [])
+            ]
+        }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(result, default=str), encoding="utf-8")
+    return result
+
+
 def _client() -> Any:
     from tavily import TavilyClient
 
@@ -233,8 +264,9 @@ def search(
             kwargs["exclude_domains"] = blocked[:100]
         if time_range := _time_range(rules.get("recency_months")):
             kwargs["time_range"] = time_range
-        client = _client()
-        raw = with_retry(lambda: client.search(**kwargs), "search")
+        raw = _cached(
+            "search", kwargs, lambda: with_retry(lambda: _client().search(**kwargs), "search")
+        )
     hits = []
     for item in (raw or {}).get("results", []):
         url = str(item.get("url") or "")
@@ -260,14 +292,19 @@ def extract(urls: list[str]) -> list[Page]:
 
         raw = mocks.extract(urls)
     else:
-        client = _client()
-        raw = with_retry(
-            lambda: client.extract(urls=urls, extract_depth="basic", format="text", timeout=30),
+        raw = _cached(
             "extract",
+            urls,
+            lambda: with_retry(
+                lambda: _client().extract(
+                    urls=urls, extract_depth="basic", format="text", timeout=30
+                ),
+                "extract",
+            ),
         )
     pages = []
     for item in (raw or {}).get("results", []):
-        text = str(item.get("raw_content") or "")
+        text = str(item.get("raw_content") or "")[:MAX_PAGE_CHARS]
         if len(text) >= 200:
             pages.append(Page(url=str(item.get("url")), text=text))
     return pages

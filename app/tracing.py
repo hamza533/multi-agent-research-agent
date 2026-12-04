@@ -3,9 +3,9 @@
 - The trace ID is derived from the run ID (`Langfuse.create_trace_id(seed=run_id)`), so every job
   that works on a run (start, resume after each checkpoint, crash recovery) adds spans to the same
   trace, and the API can link to it without asking Langfuse.
-- Agents (`agent_span`) and tools (`tool_span`) are explicit observations; LLM generations come
-  from the LangChain callback handler created inside the current span (`llm_callbacks`), so they
-  nest under their agent with model, tokens and cost.
+- Agents (`agent_span`), tools (`tool_span`) and LLM calls (`generation_span`) are explicit
+  observations, so they nest agent → tool/generation, and every generation carries the model,
+  tokens and the paid-tier cost estimate from app/budget.py (the same numbers the UI shows).
 - Off unless LANGFUSE_PUBLIC_KEY and LANGFUSE_SECRET_KEY are set: every helper is then a no-op.
 """
 
@@ -102,13 +102,22 @@ def tool_span(run_id: str, name: str, input: Any = None) -> Iterator[Any]:
         yield span
 
 
-def llm_callbacks() -> list[Any]:
-    """LangChain callbacks for one LLM call, nested under the current agent span."""
-    if client() is None:
-        return []
-    from langfuse.langchain import CallbackHandler
-
-    return [CallbackHandler()]
+@contextmanager
+def generation_span(run_id: str | None, name: str, model: str, prompt: str) -> Iterator[Any]:
+    """One LLM call, nested under the current agent span. The caller reports tokens and cost
+    with `span.update(usage_details=..., cost_details=..., output=...)`."""
+    lf = client()
+    if lf is None or not run_id:
+        yield _NoSpan()
+        return
+    with lf.start_as_current_observation(
+        trace_context={"trace_id": trace_id_for(run_id)},
+        name=name,
+        as_type="generation",
+        model=model,
+        input=prompt[:20_000],
+    ) as span:
+        yield span
 
 
 def flush() -> None:
