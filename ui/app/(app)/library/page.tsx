@@ -62,6 +62,18 @@ function ReportCard({ item, featured }: { item: LibraryItem; featured?: boolean 
         {item.title}
       </h3>
       <p className="mt-space-sm line-clamp-2 text-body-sm text-on-surface-variant">{item.topic}</p>
+      {item.tags.length > 0 && (
+        <div className="mt-space-sm flex flex-wrap gap-1">
+          {item.tags.map((tag) => (
+            <span
+              key={tag}
+              className="rounded border border-outline-variant px-1.5 py-0.5 font-mono text-[10.5px] text-on-surface-variant"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+      )}
       <div className="mt-auto flex items-center justify-between pt-space-md text-[12px] text-on-surface-variant">
         <span>
           {item.sources} sources · {item.domains} domains

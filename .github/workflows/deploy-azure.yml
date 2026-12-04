@@ -1,0 +1,157 @@
+# Deploy the Azure production profile (deploy/azure/main.bicep).
+#
+# DISABLED BY DEFAULT: the job only runs when the repository variable
+# ENABLE_AZURE_DEPLOY is set to 'true'. Nothing here is deployed by the
+# project maintainers; it is the pipeline a client runs in their own tenant.
+#
+# Authentication is OIDC (workload identity federation) - no client secret.
+# One-time setup (see deploy/azure/README.md, "CI/CD deployment"):
+#   1. Create an Entra app registration / service principal.
+#   2. Add a federated credential for this repo, e.g. subject
+#      repo:<owner>/<repo>:environment:production
+#   3. Grant it on the resource group: Contributor + User Access Administrator
+#      (the template creates role assignments) - or Owner - plus AcrPush on the ACR.
+#   4. Run the first deployment manually with DEPLOY_APPS=false, set the Key
+#      Vault secrets, then let this workflow do every release.
+#
+# Repository VARIABLES (Settings > Secrets and variables > Actions > Variables):
+#   ENABLE_AZURE_DEPLOY    'true' to enable this workflow (anything else = skipped)
+#   AZURE_CLIENT_ID        app registration (client) ID of the deploy principal
+#   AZURE_TENANT_ID        Entra tenant ID
+#   AZURE_SUBSCRIPTION_ID  target subscription ID
+#   AZURE_RESOURCE_GROUP   target resource group (must already exist)
+#   AZURE_ACR_NAME         registry name from the first deployment's outputs
+#   UI_API_URL             (optional) public API URL baked into the UI image
+#
+# Repository SECRETS (environment "production"):
+#   POSTGRES_ADMIN_PASSWORD  Postgres admin password (re-applied on every deploy)
+#
+# Application secrets (database-url, gemini-api-key, tavily-api-key, session-secret, langfuse-*,
+# smtp-password) are NOT GitHub
+# secrets: they live only in Key Vault and are read by the apps at runtime.
+
+name: Deploy to Azure
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Image tag / version to build and deploy (e.g. 1.2.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-azure
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build, push and deploy
+    if: vars.ENABLE_AZURE_DEPLOY == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      BICEP_VERSION: "v0.49.2"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Resolve version
+        id: version
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          raw="${RELEASE_TAG:-$INPUT_VERSION}"
+          version="${raw#v}"
+          if ! printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.]+)?$'; then
+            echo "Version '$raw' is not semver" >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Azure login (OIDC)
+        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Log in to ACR
+        id: acr
+        env:
+          ACR_NAME: ${{ vars.AZURE_ACR_NAME }}
+        run: |
+          server=$(az acr show --name "$ACR_NAME" --query loginServer -o tsv)
+          token=$(az acr login --name "$ACR_NAME" --expose-token --query accessToken -o tsv)
+          echo "::add-mask::$token"
+          echo "$token" | docker login "$server" --username 00000000-0000-0000-0000-000000000000 --password-stdin
+          echo "server=$server" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Build and push API image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: Dockerfile
+          push: true
+          tags: ${{ steps.acr.outputs.server }}/research-api:${{ steps.version.outputs.version }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ steps.version.outputs.version }}
+          provenance: true
+          sbom: true
+
+      - name: Build and push UI image
+        if: vars.UI_API_URL != ''
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: ui
+          file: ui/Dockerfile
+          push: true
+          tags: ${{ steps.acr.outputs.server }}/research-ui:${{ steps.version.outputs.version }}
+          build-args: |
+            API_URL=${{ vars.UI_API_URL }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ steps.version.outputs.version }}
+
+      - name: Install Bicep CLI
+        run: az bicep install --version "$BICEP_VERSION"
+
+      - name: Deploy Bicep
+        env:
+          RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          IMAGE_TAG: ${{ steps.version.outputs.version }}
+          DEPLOY_APPS: "true"
+          POSTGRES_ADMIN_PASSWORD: ${{ secrets.POSTGRES_ADMIN_PASSWORD }}
+        run: |
+          az deployment group create \
+            --name "scout-research-${IMAGE_TAG}-${GITHUB_RUN_ID}" \
+            --resource-group "$RESOURCE_GROUP" \
+            --parameters deploy/azure/main.bicepparam \
+            --query "properties.outputs.apiFqdn.value" -o tsv > api-fqdn.txt
+          echo "API: https://$(cat api-fqdn.txt)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Smoke test /health
+        run: |
+          fqdn=$(cat api-fqdn.txt)
+          for _ in $(seq 1 30); do
+            if curl -fsS "https://${fqdn}/health"; then exit 0; fi
+            sleep 10
+          done
+          echo "API did not become healthy" >&2
+          exit 1
