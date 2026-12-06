@@ -1,0 +1,1 @@
+{"value": {"verdicts": [{"claim_id": "c1", "support": "unsupported", "reason": "The quote states it became a W3C Recommendation in October 2023, not 2021."}, {"claim_id": "c2", "support": "supported", "reason": "The quote directly confirms that success criterion 4.1.1 Parsing was removed in WCAG 2.2."}]}, "tokens_in": 281, "tokens_out": 125}

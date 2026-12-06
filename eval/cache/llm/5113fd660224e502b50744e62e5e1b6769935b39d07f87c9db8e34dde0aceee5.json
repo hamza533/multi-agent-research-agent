@@ -1,0 +1,1 @@
+{"value": {"verdicts": [{"claim_id": "c1", "support": "supported", "reason": "The quote directly states that 38% of the IT leaders surveyed had deployed passkeys for at least one customer-facing app."}, {"claim_id": "c2", "support": "unsupported", "reason": "The quote states that password reset requests fell by 21%, not 41%."}]}, "tokens_in": 288, "tokens_out": 122}

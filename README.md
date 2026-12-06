@@ -41,23 +41,35 @@ person approves the report before it is exported or emailed.
 Screenshots use the offline demo mode (mocked LLM and search, `.example` sources).
 
 ## Results
-`make eval` runs the full graph on 15 topics with real Gemini Flash and Tavily, and the reviewer on
-10 drafts with planted errors. **The real run is pending API keys**; the harness, metrics and
-caching are in place and checked with mocks, and this table is filled from
-[`eval/results.md`](eval/results.md) once it runs.
+Measured by `make eval` with real Gemini and Tavily on 15 research topics (overview, comparison and
+market scan, quick depth, both checkpoints auto-approved), plus the reviewer on 10 drafts with
+deliberately planted errors. Full table: [`eval/results.md`](eval/results.md).
 
 | Metric | Target | Result |
 |---|---|---|
-| Citation validity | 100% | pending |
-| Claim support rate (independent LLM judge) | – | pending |
-| Plan coverage | – | pending |
-| Distinct domains per report | ≥ 4 | pending |
-| Reviewer catch rate (planted errors) | – | pending / 10 |
-| Run time p50 / p95 | – | pending |
-| Est. paid-tier cost per report | – | pending (planner estimate ≈ $0.36 standard) |
-| Langfuse units per run | – | pending |
+| Reports completed | 15 | **15 / 15 approved**, 0 partial, 0 failed |
+| Citation validity (every citation maps to a collected note) | 100% | **100%** |
+| Claim support rate (independent LLM judge, not the in-graph reviewer) | – | **80.6%** |
+| Plan coverage (approved sub-questions answered) | – | **100%** |
+| Distinct source domains per report | ≥ 4 | **5.5** (mean) |
+| Reviewer catch rate on planted errors | – | **10 / 10** drafts, 0 of 12 correct claims wrongly flagged |
+| Run time p50 / p95 (free-tier rate limits) | – | **≈ 50 s / 82 s** |
+| Est. paid-tier cost per report (mean / p95) | – | **$0.096 / $0.119** |
+| Tokens / Tavily credits / Langfuse units per report | – | 18.8k / 6 / 20 |
 
-What is already measured in tests (mocked services, 53 pytest tests + Playwright):
+How to read it:
+- The runs used **`gemini-3.5-flash-lite`**: the free tier allows only 20 requests a day for the
+  app's default `gemini-3.6-flash`, and the evaluation needs ~150. Costs are priced at the default
+  model's paid list price, so they reflect what the production model would cost.
+- Claim support (80.6%) is stricter than the in-graph reviewer, which passed every final report: the
+  independent judge marks claims "partial" when the quote supports only part of the sentence. That
+  gap is the reason the human checkpoint exists – partial claims are highlighted for the approver.
+- Planted errors were changed numbers and dates, fake citations, swapped entities, claims their note
+  doesn't make, overstatements and unsupported causal claims (`eval/planted.yaml`).
+- Run time comes from the first full live run (same model and depth); replays from the committed
+  cache take a few seconds per topic and reproduce every other number exactly, with no API keys.
+
+Also covered by the tests (mocked services, 55 pytest tests + Playwright):
 - Killing the worker process mid-research and restarting it resumes the run from its checkpoint
   **without repeating finished sub-questions** (`tests/test_durability.py`).
 - Invalid citations are removed and the claim flagged; the reviewer loop fixes them
@@ -138,9 +150,11 @@ responses are cached in `eval/cache/`, so the committed numbers reproduce withou
 - **Development: $0.** Gemini Flash free tier, Tavily free tier (1,000 credits/month; a quick run
   uses ~8, a standard run ~15–30), Langfuse Cloud Hobby (50k units/month), local Docker, and the
   demo on Vercel Hobby + Render free + Neon free. Tests and CI use mocks and spend nothing.
-- **Per report (paid tiers):** ≈ $0.36 for a standard report (≈ $0.24 Gemini Flash + ≈ $0.12
-  Tavily), from the planner's estimate; `make eval` will replace this with measured numbers.
-  Each run's actual estimate is on its detail page.
+- **Per report (paid tiers):** measured ≈ **$0.10** for a quick report (≈ 18.8k tokens and 6
+  Tavily credits), p95 $0.12. A standard report (5 sub-questions × 5 sources) is estimated at
+  ≈ $0.36 by the planner. Each run's own estimate is on its detail page.
+- **Free-tier limits:** some Gemini models allow only ~20 requests a day per model on a free key;
+  a quick report needs ~9. Use a Flash-Lite model or a paid key for anything beyond a few runs.
 
 ## Production deployment
 The Azure profile in [`deploy/azure/`](deploy/azure/README.md) (Bicep, validated in CI, deploy
@@ -162,7 +176,8 @@ ingress, Argon2 + CSRF + roles, untrusted web content sanitised and wrapped befo
 non-root pinned images scanned in CI.
 
 ## Limitations & next steps
-- Real evaluation numbers are pending API keys (see Results).
+- The evaluation ran at quick depth on Flash-Lite (free-tier quota); a standard-depth run on the
+  default model needs a paid key.
 - Paywalled and login-only sources are out of scope; PDFs behind authentication too.
 - DOCX and Google Docs export (Markdown and PDF cover it today).
 - Scheduled / recurring research, team workspaces and sharing links.

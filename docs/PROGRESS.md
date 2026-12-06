@@ -13,34 +13,31 @@
 | M4 | Writer + reviewer | done |
 | M5 | Delivery | done |
 | M6 | UI | done |
-| M7 | Tracing + evaluation | done in code; real `make eval` run needs keys |
+| M7 | Tracing + evaluation | done – real eval run 2026-12-06, Langfuse Cloud trace verified |
 | M8 | Demo + production profile + docs | done; live deploy needs the owner's accounts |
 | M9 | Final check | done (checklists below) |
 
 ### Next steps for the owner
-1. **Keys in `.env`:** `GEMINI_API_KEY`, `TAVILY_API_KEY`, then run `make eval` (≈20–30 min on the
-   free tiers, ~120 Tavily credits). Commit `eval/results.{md,json}` and `eval/cache/`, then fill
-   the README "Results" table and `docs/case-study.md` from `eval/results.md`.
-2. **Langfuse keys** (`LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_HOST`): run one report
-   and check the trace (agent, tool and generation spans with tokens) and the "Open trace" link.
-3. **Example gallery from real runs:** after step 1, export two or three good approved runs with
-   `python -m app.examples export <run_id> sample_data/examples/<name>.json` and delete the
-   offline example (`vector-databases-offline.json`).
-4. **Live demo:** Neon + Render + Vercel projects (docs/deploy.md), then link it in the README.
-5. **Demo GIF and 60–90 s video**, recorded from the live demo.
-6. Optional: SMTP (Gmail app password) to test real email delivery; export the Stitch screens
-   (.zip) into docs/ui/ for reference.
+1. **Example gallery from real runs:** start one or two good runs in the app (real keys), approve
+   them, then `python -m app.examples export <run_id> sample_data/examples/<name>.json` and delete
+   the offline example (`vector-databases-offline.json`).
+2. **Live demo:** Neon + Render + Vercel projects (docs/deploy.md), then link it in the README. Use a
+   Flash-Lite model or a paid key (see "Free-tier notes" there).
+3. **Demo GIF and 60–90 s video**, recorded from the live demo.
+4. Optional: make the GitHub repo public (CodeQL then runs); SMTP (Gmail app password) to test real
+   email delivery; export the Stitch screens (.zip) into docs/ui/ for reference.
 
 ## Blockers / open questions
-- No API keys yet, so the README "Results" are pending and Langfuse traces were checked with a
-  recorder in tests, not against Langfuse Cloud.
+- None blocking. Gemini's free tier on the owner's key allows only 20 requests/day for
+  `gemini-3.6-flash`, so the evaluation used `gemini-3.5-flash-lite` (documented in the README).
 - Stitch's code export couldn't be copied from the in-app browser, so the UI was built from the
   seven screens as seen in the canvas (summary in docs/ui/README.md).
 
 ## How to verify
 ```bash
 docker compose up -d --wait db                 # Postgres on localhost:55462
-make check                                     # ruff, mypy, eslint, prettier, tsc, pytest (53 tests)
+make check                                     # ruff, mypy, eslint, prettier, tsc, pytest (55 tests)
+make eval                                      # replays eval/cache with no keys → identical eval/results.md
 make check DOCKER=1                            # same, with uv/Node in containers
 make e2e                                       # Playwright against the mocked stack
 make bicep                                     # Azure profile build + lint (needs the Azure CLI)
@@ -67,27 +64,28 @@ docker compose exec api python -m app.cli create-admin      # prompts for email 
 - [x] "Request changes" produces a revised version, keeps the history and returns for approval (tested).
 - [x] Approved report exports to Markdown and PDF with working citation links and a source list; email delivery is idempotent (tested).
 - [x] Budgets enforced: cost, time and source limits end the run as "partial" with a clear label (tested).
-- [~] Each run links to its Langfuse trace with agent, tool and LLM spans and tokens – implemented and tested with a recorder; to be confirmed on Langfuse Cloud once keys are set.
+- [x] Each run links to its Langfuse trace with agent, tool and LLM spans and tokens (verified on Langfuse Cloud: 7 agent, 6 tool and 7 generation observations with tokens for a quick run).
 - [x] Roles enforced: an analyst can't approve the final report (tested, also via the UI proxy in Playwright).
-- [ ] `make eval` reproduces the README numbers with 100% citation validity – harness done; needs the real run (keys).
+- [x] `make eval` reproduces the README numbers with 100% citation validity (verified with no API keys).
 - [x] Production readiness: job queue + checkpointer, retention purge (`RUN_RETENTION_DAYS`), injection-safe web content, Playwright e2e with mocks in CI, `deploy/azure/` Bicep validated in CI, README "Production deployment" with 50 and 500 reports/month.
 - [x] UI matches docs/ui/ (built from the seven Stitch screens).
 - [x] AGENTS.md "Gotchas" lists all eight required items.
-- [~] CONVENTIONS section 8 – see below.
+- [~] CONVENTIONS section 8 – see below (live demo and video are owner steps).
 
 ## CONVENTIONS section 8 – done checklist
-- [~] Every SPEC acceptance criterion passes – all but the real eval run and the Langfuse Cloud check.
+- [x] Every SPEC acceptance criterion passes.
 - [x] Production readiness (section 10) met; `deploy/azure/` Bicep validates in CI.
 - [x] Handoff check: AGENTS.md, CLAUDE.md (`@AGENTS.md`), Makefile, up-to-date PROGRESS.md; a fresh clone passes setup + check (verified 2026-12-04 in Docker).
 - [x] `docker compose up` works on a clean machine.
-- [ ] Evaluation numbers in the README – pending keys.
+- [x] Evaluation numbers in the README (from eval/results.md).
 - [x] CI is green (GitHub Actions on the private repo).
 - [ ] Demo GIF and 60–90 s video – owner.
 - [~] Live demo deployed in demo mode – guide and `render.yaml` ready; needs the owner's Neon/Render/Vercel accounts.
-- [~] Upwork case study drafted (docs/case-study.md) – numbers pending the eval.
+- [x] Upwork case study drafted (docs/case-study.md) with the eval numbers.
 
 ## Session log
 - 2026-12-02 – Claude Code (desktop) – Repo created from SPEC/CONVENTIONS/KICKOFF; library versions verified on PyPI and pinned; architecture.md written.
 - 2026-12-02 – Claude Code (desktop) – M0–M5: platform, LangGraph graph with durability test (found and fixed: `max_concurrency` delayed checkpoint saves of finished researchers), delivery.
 - 2026-12-02 – Claude Code (desktop) – M6: captured the 7 Stitch screens, built the UI, Playwright e2e green against mocks; fixed claim underline colours purged by Tailwind.
 - 2026-12-04 – Claude Code (desktop) – M7–M9: Langfuse generation spans + tracing test, eval harness (15 topics, 10 planted drafts, cache), demo seed + example gallery, render.yaml, deploy guide, Azure Bicep (validated), README, CHANGELOG 0.1.0; private GitHub repo created and pushed.
+- 2026-12-06 – Claude Code (desktop) – Real eval (Gemini Flash-Lite + Tavily): 15/15 approved, 100% citation validity, 80.6% claim support, 10/10 planted errors; Langfuse Cloud trace verified. Found and fixed: daily-quota 429s retried for minutes, dropped connections not retried, Alembic silencing app logs, and prompt order-dependence that broke cache replay (now verified identical with no keys). Laptop sleep paused two runs.

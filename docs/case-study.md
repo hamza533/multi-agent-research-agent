@@ -1,7 +1,6 @@
 # Upwork case study (draft)
 
-**Status:** draft. The numbers in brackets come from `make eval` (eval/results.md), which runs once
-Gemini and Tavily keys are set.
+**Status:** draft. Numbers from `make eval` (eval/results.md), 2026-12-06.
 
 ## Problem
 Desk research – competitor scans, market overviews, vendor comparisons, policy summaries – takes
@@ -23,5 +22,7 @@ Tavily · Langfuse · FastAPI + Postgres job queue · Next.js + shadcn/ui · Wea
 GitHub Actions · Azure Container Apps + Key Vault (Bicep).
 
 ## Result
-"Cited reports in ~[N] minutes; 100% valid citations; [X]% of claims supported on 15 topics;
-reviewer caught [Y]/10 planted errors; ~$[Z] per report in production (paid tiers)."
+"Cited reports in about a minute (quick depth); 100% valid citations; 80.6% of claims fully supported
+by their quoted sources on 15 topics, judged independently, with the rest flagged for the human
+approver; the reviewer agent caught 10/10 planted errors with no false alarms; ~$0.10 per quick
+report and ~$0.36 per standard report at paid-tier prices."

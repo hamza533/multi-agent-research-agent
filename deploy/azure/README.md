@@ -160,7 +160,7 @@ in `bicepconfig.json`.
 **Assumptions**
 - A **standard** report: 5 sub-questions × 5 sources, 2 search queries each, up to 2 revision
   loops → ~10 LLM calls, ~81.5k input + ~15k output tokens, 15 Tavily credits (the planner's own
-  estimate; `make eval` will replace this with measured numbers).
+  estimate; `make eval` measured $0.096 for a quick report at the same prices).
 - Gemini Flash paid tier at **$1.50 / 1M input and $7.50 / 1M output tokens** (the list price used
   in `.env.example`) → ≈ **$0.24 per report**; Tavily pay-as-you-go at **$0.008 per credit** →
   **$0.12 per report**. Variable cost ≈ **$0.36 per report**.
@@ -170,7 +170,7 @@ in `bicepconfig.json`.
 - PostgreSQL Flexible Server: B1ms + 32 GB ≈ $16.09; B2s + 32 GB ≈ $53.32.
 - Log Analytics ingestion $2.30/GB: ~1 GB (50) / ~3 GB (500).
 - Langfuse Cloud **Core** plan, assumed **$29/month** (data retention and more than two users; the
-  free Hobby plan's 50k units would cover ~400 standard runs a month).
+  free Hobby plan's 50k units would cover ~1,000 standard runs a month at ~40–50 units each).
 - ACR Basic ≈ $5.00; Key Vault ≈ $0.05. Egress inside the free 100 GB. UI hosting not included.
 
 | Item | 50 reports / month | 500 reports / month |

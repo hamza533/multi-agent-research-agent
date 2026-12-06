@@ -40,6 +40,12 @@ RETRYABLE = (
     "deadline",
     "timeout",
     "overloaded",
+    # Dropped or reset connections (seen in practice mid-response from the Gemini API).
+    "remoteprotocolerror",
+    "connecterror",
+    "readerror",
+    "connection reset",
+    "peer closed connection",
 )
 
 
@@ -49,6 +55,17 @@ class LLMError(Exception):
 
 class PermanentLLMError(LLMError):
     """Bad key, unknown model or rejected request: retrying cannot help."""
+
+    permanent = True  # the job queue dead-letters the job instead of retrying it
+
+
+class QuotaExhausted(PermanentLLMError):
+    """The provider's daily quota is used up; retrying today cannot help."""
+
+
+def _is_daily_quota(exc: Exception) -> bool:
+    text = f"{exc}".lower()
+    return "resource_exhausted" in text and ("perday" in text or "per day" in text)
 
 
 def _is_retryable(exc: Exception) -> bool:
@@ -81,7 +98,6 @@ def _gemini_call(schema: type[M], system: str, prompt: str) -> tuple[M, int, int
     model = ChatGoogleGenerativeAI(
         model=settings.llm_model,
         google_api_key=settings.gemini_api_key,
-        temperature=0.2,
         max_retries=0,  # retries are ours, so the rate limiter sees each attempt
         timeout=settings.llm_timeout_seconds,
     )
@@ -97,23 +113,54 @@ def _gemini_call(schema: type[M], system: str, prompt: str) -> tuple[M, int, int
     return parsed, int(usage.get("input_tokens", 0)), int(usage.get("output_tokens", 0))
 
 
+USED_CACHE: set[Path] = set()  # cache files read or written in this process (eval pruning)
+LIVE_CALLS = [0]  # provider calls made because the eval cache had no answer
+
+
+def _cache_path(schema: type[M], agent: str, system: str, prompt: str) -> Path | None:
+    directory = os.environ.get("EVAL_CACHE_DIR")
+    if not directory:
+        return None
+    key = hashlib.sha256(
+        json.dumps([get_settings().llm_model, schema.__name__, agent, system, prompt]).encode()
+    ).hexdigest()
+    return Path(directory) / "llm" / f"{key}.json"
+
+
+def _cache_read(schema: type[M], agent: str, system: str, prompt: str) -> tuple[M, int, int] | None:
+    path = _cache_path(schema, agent, system, prompt)
+    if path is None or not path.exists():
+        return None
+    USED_CACHE.add(path)
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return schema.model_validate(data["value"]), data["tokens_in"], data["tokens_out"]
+
+
+def _debug_prompt(path: Path, agent: str, prompt: str, kind: str) -> None:
+    """Keep the prompt text next to the cache (git-ignored eval/cache-debug/) so a replay miss can
+    be diffed against the prompt that was recorded."""
+    debug = path.parent.parent.parent / "cache-debug"
+    debug.mkdir(parents=True, exist_ok=True)
+    (debug / f"{kind}-{agent}-{path.stem[:16]}.txt").write_text(prompt, encoding="utf-8")
+
+
 def cached_call(
     schema: type[M], agent: str, system: str, prompt: str, call: Any
 ) -> tuple[M, int, int]:
     """With EVAL_CACHE_DIR set (make eval), answers are stored by a hash of the request and replayed
     on later runs, so the committed results reproduce without spending credits."""
-    directory = os.environ.get("EVAL_CACHE_DIR")
-    if not directory:
+    path = _cache_path(schema, agent, system, prompt)
+    if path is None:
         result: tuple[M, int, int] = call()
         return result
-    key = hashlib.sha256(
-        json.dumps([get_settings().llm_model, schema.__name__, agent, system, prompt]).encode()
-    ).hexdigest()
-    path = Path(directory) / "llm" / f"{key}.json"
-    if path.exists():
-        data = json.loads(path.read_text(encoding="utf-8"))
-        return schema.model_validate(data["value"]), data["tokens_in"], data["tokens_out"]
+    hit = _cache_read(schema, agent, system, prompt)
+    if hit is not None:
+        return hit
+    _debug_prompt(path, agent, prompt, "miss")
+    LIVE_CALLS[0] += 1
     value, tokens_in, tokens_out = call()
+    _debug_prompt(path, agent, prompt, "saved")
+    USED_CACHE.add(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         json.dumps({"value": value.model_dump(), "tokens_in": tokens_in, "tokens_out": tokens_out}),
@@ -148,6 +195,11 @@ def structured(
     if run_id:
         budget.check(run_id)
     model_name = "mock" if settings.llm_provider == "mock" else settings.llm_model
+    hit = _cache_read(schema, agent, system, prompt)
+    if hit is not None:  # replayed answer (make eval): no provider call, so no rate-limit wait
+        value, tokens_in, tokens_out = hit
+        budget.record_llm(run_id, agent, model_name, tokens_in, tokens_out, 0)
+        return value
     malformed = 0
     for attempt in range(1, attempts + 1):
         ratelimit.acquire("llm", settings.llm_max_rpm)
@@ -166,6 +218,11 @@ def structured(
                 continue
             except Exception as exc:
                 span.update(level="ERROR", status_message=type(exc).__name__)
+                if _is_daily_quota(exc):
+                    raise QuotaExhausted(
+                        f"{agent}: the LLM provider's daily quota for {model_name} is used up "
+                        "(free tier). Try again after it resets, or use a paid key."
+                    ) from exc
                 if _is_permanent(exc) and not _is_retryable(exc):
                     raise PermanentLLMError(f"{agent}: {type(exc).__name__}: {exc}"[:500]) from exc
                 if not _is_retryable(exc) or attempt == attempts:
