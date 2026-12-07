@@ -1,9 +1,9 @@
 # API + worker image (and a `dev` stage used for tests on machines without Python).
 # Pinned base images; the runtime runs as a non-root user.
-FROM ghcr.io/astral-sh/uv:0.9.30 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.13 AS uv
 
 # WeasyPrint needs Pango (text layout) and HarfBuzz; DejaVu gives a serif face for report bodies.
-FROM python:3.12.12-slim-bookworm AS base
+FROM python:3.15.2-slim-bookworm AS base
 RUN apt-get update \
     && apt-get upgrade -y --no-install-recommends \
     && apt-get install -y --no-install-recommends \
