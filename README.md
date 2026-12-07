@@ -10,7 +10,7 @@ researcher agents read the web in parallel and take notes with verbatim quotes, 
 only from those notes, a reviewer agent checks every claim against the quote it cites, and a
 person approves the report before it is exported or emailed.
 
-[Deploy guide](docs/deploy.md) · [Architecture](docs/architecture.md) · [Decisions](docs/DECISIONS.md) · [Azure production profile](deploy/azure/README.md)
+[Deploy guide](docs/deploy.md) · [Architecture](docs/architecture.md) · [Decisions](docs/DECISIONS.md) · [Azure production profile](deploy/azure/README.md) · [Case study](docs/case-study.md)
 
 ## What it does
 - **Plan, then approve.** The planner proposes 3–6 sub-questions with search queries, an outline
