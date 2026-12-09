@@ -1,6 +1,6 @@
 # Scout Research – multi-agent research & report agent
 
-![Report review: claims underlined by support, citation hover card with the exact source quote](docs/images/04-report-review.jpg)
+![Report review: claims underlined by support, citation hover card with the exact source quote](docs/images/04-report-review.png)
 
 **Research reports in minutes, not days: every claim cited, fact-checked by a reviewer agent, and approved by a human.**
 
@@ -34,11 +34,18 @@ person approves the report before it is exported or emailed.
   (reloading replays them), budgets that end a run as a labelled partial report, and one Langfuse
   trace per run with agent, tool and LLM spans, tokens and cost.
 
-| Plan review (checkpoint 1) | Live run | Approved & export |
+| Plan review (checkpoint 1) | Live run: agent graph + event stream | Approved & export |
 |---|---|---|
-| ![Plan review](docs/images/02-plan-review.jpg) | ![Live run](docs/images/03-live-run.jpg) | ![Export](docs/images/05-approved-export.jpg) |
+| ![Plan review](docs/images/02-plan-review.png) | ![Live run](docs/images/03-live-run.png) | ![Export](docs/images/05-approved-export.png) |
 
-Screenshots use the offline demo mode (mocked LLM and search, `.example` sources).
+| Research library | Run detail & cost |
+|---|---|
+| ![Library](docs/images/06-library.png) | ![Run detail](docs/images/07-run-detail.png) |
+
+Screenshots from real runs (Gemini + Tavily), approved through both checkpoints; the comparison
+report went through a human change request and two reviewer loops (v1 20/37 claims supported → v4
+28/31). Both reports ship as the example gallery (`sample_data/examples/`). Regenerate with
+`ui/scripts/screenshots.mjs`.
 
 ## Results
 Measured by `make eval` with real Gemini and Tavily on 15 research topics (overview, comparison and

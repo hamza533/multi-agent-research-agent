@@ -6,12 +6,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 ### Added
+- Example gallery from two real runs (vector databases comparison, EU AI Act overview) and README
+  screenshots from real data (`ui/scripts/screenshots.mjs`).
 - Evaluation results with real Gemini + Tavily: 15/15 reports approved, 100% citation validity,
   80.6% claim support (independent judge), 100% plan coverage, 10/10 planted errors caught; cache
   committed so `make eval` reproduces them without keys.
 ### Changed
 - Prompts are independent of scheduling order (local source numbers, per-sub-question note numbers).
 ### Fixed
+- The plan page now updates live when the plan arrives after the page has loaded.
 - A daily LLM quota error stops the run with a clear message instead of retrying; dropped
   connections are retried.
 - Alembic no longer disables the app's loggers when migrations run in-process.
