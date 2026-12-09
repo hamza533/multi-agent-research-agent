@@ -8,6 +8,8 @@ services:
       SEARCH_PROVIDER: mock
       LLM_MAX_RPM: "600"
       MOCK_SEARCH_DELAY_SECONDS: "0.3"
+      # The planner answers after the plan page has loaded, so the test checks live updates.
+      MOCK_LLM_DELAY_SECONDS: "1.5"
       LANGFUSE_PUBLIC_KEY: ""
       LANGFUSE_SECRET_KEY: ""
   worker:
@@ -16,5 +18,7 @@ services:
       SEARCH_PROVIDER: mock
       LLM_MAX_RPM: "600"
       MOCK_SEARCH_DELAY_SECONDS: "0.3"
+      # The planner answers after the plan page has loaded, so the test checks live updates.
+      MOCK_LLM_DELAY_SECONDS: "1.5"
       LANGFUSE_PUBLIC_KEY: ""
       LANGFUSE_SECRET_KEY: ""

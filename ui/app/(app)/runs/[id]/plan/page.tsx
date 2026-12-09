@@ -87,8 +87,12 @@ export default function PlanReviewPage() {
   const router = useRouter();
   const { can } = useSession();
   const { events } = useRunEvents(id);
-  const planReady = events.some((e) => e.type === "plan.ready" || e.type === "checkpoint.waiting");
-  const { run, error, reload } = useRun(id, planReady);
+  // Reload on every plan or status event: "plan.ready" arrives just before the run's status
+  // changes to awaiting_plan_approval, so reloading only on the first one could miss it.
+  const planEvents = events.filter((e) =>
+    ["plan.ready", "checkpoint.waiting", "run.status"].includes(e.type),
+  ).length;
+  const { run, error, reload } = useRun(id, planEvents);
   const [questions, setQuestions] = useState<DraftQuestion[]>([]);
   const [outline, setOutline] = useState<string[]>([]);
   const [dirty, setDirty] = useState(false);
