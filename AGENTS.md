@@ -67,7 +67,9 @@ docs/            SPEC, CONVENTIONS, PROGRESS, DECISIONS, architecture, api, ui/
   marks runs from another graph version as failed with a clear message instead of corrupting them).
 - **Gemini free tier allows very few requests per minute.** All LLM calls pass the Postgres-backed
   limiter (`LLM_MAX_RPM`, shared by every worker) and back off on 429. `RESEARCH_CONCURRENCY`
-  (default 2) caps parallel researchers; raising it does not make the free tier faster.
+  (default 2) caps parallel researchers; raising it does not make the free tier faster. Some
+  free keys also have a **daily** cap of 20 requests per model (`gemini-3.6-flash`): the app then
+  stops with a clear "daily quota" error instead of retrying. `make eval` used a Flash-Lite model.
 - **Citation mapping:** the writer may only cite `[N<num>]` note markers. `app/citations.py` drops
   markers that don't match a note of the same run and marks the claim unsupported. Never trust the
   LLM's own numbering for the source list.
@@ -75,8 +77,12 @@ docs/            SPEC, CONVENTIONS, PROGRESS, DECISIONS, architecture, api, ui/
   (sanitised, truncated, wrapped as data). A note's quote must be found verbatim in the page or it
   is dropped. Don't add a code path that puts raw page text in a prompt.
 - **Langfuse free tier is 50k units a month.** Every LLM call, tool call and agent span is a unit; a
-  standard run is roughly 60–120 units, `make eval` on 15 topics ~1.5k. Tracing is off when the keys
+  quick run is ~20 units (measured), a standard run ~35–50, `make eval` on 15 topics ~300. Tracing is off when the keys
   are unset (tests, CI).
+- **`make eval` replays from `eval/cache/`.** Prompts must be identical across runs for that:
+  researchers number sources locally, notes are numbered per sub-question (N301…), and the eval
+  runs researchers in sub-question order (`EVAL_ORDERED_RESEARCH`) with a frozen recency date. A
+  change to any prompt invalidates the cache for that step (a re-run with keys refills it).
 - **`EVAL_AUTO_APPROVE` is demo-only.** Settings refuse it unless `DEMO_MODE=true`; it skips both
   human checkpoints and must never be on in a client deployment.
 - **Render's free plan sleeps when idle, possibly mid-run.** The embedded worker dies with it; the

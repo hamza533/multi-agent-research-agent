@@ -184,3 +184,50 @@ def test_llm_permanent_error_is_not_retried(
     monkeypatch.setattr(llm, "_gemini_call", fake)
     with pytest.raises(llm.PermanentLLMError):
         llm.structured(PlanDraft, agent="planner", run_id=None, system="s", prompt="p")
+
+
+def test_daily_quota_stops_at_once(
+    _clean_db: None, monkeypatch: pytest.MonkeyPatch, set_env
+) -> None:  # type: ignore[no-untyped-def]
+    from app import llm
+    from app.agents.schemas import PlanDraft
+
+    set_env("LLM_PROVIDER", "gemini")
+    set_env("GEMINI_API_KEY", "test")
+    calls = {"n": 0}
+
+    def fake(schema, system, prompt):  # type: ignore[no-untyped-def]
+        calls["n"] += 1
+        raise RuntimeError(
+            "429 RESOURCE_EXHAUSTED quotaId: GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+        )
+
+    monkeypatch.setattr(llm, "_gemini_call", fake)
+    with pytest.raises(llm.QuotaExhausted, match="daily quota"):
+        llm.structured(PlanDraft, agent="planner", run_id=None, system="s", prompt="p")
+    assert calls["n"] == 1  # no retries against a daily limit
+    assert llm.QuotaExhausted.permanent  # the job queue dead-letters it
+
+
+def test_llm_retries_dropped_connection(
+    _clean_db: None,
+    monkeypatch: pytest.MonkeyPatch,
+    set_env,  # type: ignore[no-untyped-def]
+) -> None:
+    from app import llm
+    from app.agents.schemas import PlanDraft
+
+    set_env("LLM_PROVIDER", "gemini")
+    set_env("GEMINI_API_KEY", "test")
+    monkeypatch.setattr(time, "sleep", lambda _s: None)
+    attempts = {"n": 0}
+
+    def fake(schema, system, prompt):  # type: ignore[no-untyped-def]
+        attempts["n"] += 1
+        if attempts["n"] == 1:
+            raise RuntimeError("RemoteProtocolError: peer closed connection without sending")
+        return PlanDraft(sub_questions=[], outline=["A"]), 1, 1
+
+    monkeypatch.setattr(llm, "_gemini_call", fake)
+    assert llm.structured(PlanDraft, agent="judge", run_id=None, system="s", prompt="p").outline
+    assert attempts["n"] == 2

@@ -97,7 +97,9 @@ class Worker:
             try:
                 _handler(kind)(payload)
             except Exception as exc:
-                permanent = isinstance(exc, PermanentJobError | KeyError)
+                permanent = isinstance(exc, PermanentJobError | KeyError) or bool(
+                    getattr(exc, "permanent", False)
+                )
                 log.warning(
                     "job failed",
                     extra={"job_id": job_id, "kind": kind, "error": type(exc).__name__},

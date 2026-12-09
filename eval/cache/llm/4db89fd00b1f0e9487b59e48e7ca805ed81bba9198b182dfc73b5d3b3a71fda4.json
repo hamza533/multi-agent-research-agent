@@ -1,0 +1,1 @@
+{"value": {"verdicts": [{"claim_id": "c1", "support": "unsupported", "reason": "The quote talks about Tesla, not Ionity."}, {"claim_id": "c2", "support": "supported", "reason": "The quote matches the claim exactly."}]}, "tokens_in": 267, "tokens_out": 93}

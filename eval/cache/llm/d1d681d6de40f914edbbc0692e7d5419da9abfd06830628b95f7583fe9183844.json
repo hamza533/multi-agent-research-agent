@@ -1,0 +1,1 @@
+{"value": {"verdicts": [{"claim_id": "c1", "support": "unsupported", "reason": "The text states that 56 of the 61 participating companies continued, not every company."}, {"claim_id": "c2", "support": "supported", "reason": "The text explicitly confirms that employees reported lower burnout scores at the end of the six-month trial."}]}, "tokens_in": 270, "tokens_out": 116}
