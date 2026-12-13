@@ -1,0 +1,7 @@
+# Working files (re-creatable)
+capture/out/
+capture/.showcase-user
+video/out/
+video/node_modules/
+video/public/vo/take.wav
+Scout-Research-portfolio.zip
