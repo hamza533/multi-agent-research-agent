@@ -30,6 +30,7 @@ from typing import Any
 import yaml
 
 ROOT = Path(__file__).resolve().parent
+REFERENCE_DATE = "2026-12-05"  # the date the committed eval/cache was recorded
 JUDGE_SYSTEM = (
     "You are an independent fact-checker auditing a finished research report. For each claim you "
     "get the exact source quotes it cites. Answer 'supported' only if the quotes state the claim "
@@ -39,7 +40,23 @@ JUDGE_SYSTEM = (
 )
 
 
+def load_dotenv(path: Path) -> None:
+    """Read KEY=value lines from .env into the environment (values already set win). The app's
+    settings read .env themselves; this is for the key checks below and the cache switch."""
+    if not path.exists():
+        return
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        value = value.strip().strip('"').strip("'")
+        if key.strip() and value:
+            os.environ.setdefault(key.strip(), value)
+
+
 def configure(mock: bool, only_reviewer: bool) -> None:
+    load_dotenv(ROOT.parent / ".env")
     os.environ["DEMO_MODE"] = "true"
     os.environ["EVAL_AUTO_APPROVE"] = "true"
     os.environ.setdefault("EVAL_CACHE_DIR", str(ROOT / ("cache-mock" if mock else "cache")))
@@ -56,6 +73,13 @@ def configure(mock: bool, only_reviewer: bool) -> None:
             sys.exit("GEMINI_API_KEY is not set and there is no eval cache. See .env.example.")
         os.environ["GEMINI_API_KEY"] = "cache-only"  # every answer must come from the cache
     os.environ.setdefault("LLM_MAX_RPM", "8")
+    # One researcher at a time: IDs and note numbers in prompts then come out the same on every
+    # run, so a re-run is answered entirely from eval/cache. (The free-tier rate limit, not
+    # concurrency, sets the pace anyway.)
+    os.environ["RESEARCH_CONCURRENCY"] = "1"
+    os.environ["EVAL_ORDERED_RESEARCH"] = "1"  # researchers run in sub-question order
+    # Recency scoring uses this date instead of today, so cached runs rank sources identically.
+    os.environ.setdefault("EVAL_REFERENCE_DATE", REFERENCE_DATE)
     # A dedicated database, so evaluation runs never mix with real ones.
     base = os.environ.get(
         "DATABASE_URL", "postgresql+psycopg://research:research@localhost:55462/research"
@@ -80,6 +104,23 @@ def prepare_database() -> None:
     config = Config(str(ROOT.parent / "alembic.ini"))
     config.set_main_option("script_location", str(ROOT.parent / "migrations"))
     command.upgrade(config, "head")
+
+
+def reset_database() -> None:
+    """Start every topics run from empty tables with IDs from 1 (reproducible prompts)."""
+    from sqlalchemy import text
+
+    from app.db import Base, get_sessionmaker
+
+    with get_sessionmaker()() as session:
+        tables = ", ".join(t.name for t in Base.metadata.sorted_tables)
+        session.execute(
+            text(
+                f"TRUNCATE {tables}, checkpoints, checkpoint_blobs, checkpoint_writes "
+                "RESTART IDENTITY CASCADE"
+            )
+        )
+        session.commit()
 
 
 # ---- topics -------------------------------------------------------------------------------------
@@ -127,6 +168,11 @@ def run_topic(item: dict[str, Any]) -> dict[str, Any]:
                 status="planning",
             )
         )
+    from app import llm, search
+    from app.graph import build
+
+    live_before = llm.LIVE_CALLS[0] + search.LIVE_CALLS[0]
+    build._turns.clear()  # this run ID may have been run before in this process
     started = time.monotonic()
     error = None
     try:
@@ -164,6 +210,8 @@ def run_topic(item: dict[str, Any]) -> dict[str, Any]:
             "partial_reason": run.partial_reason,
             "error": error or run.error,
             "seconds": round(wall, 1),
+            # False when every answer came from eval/cache: then "seconds" is replay time only.
+            "live": llm.LIVE_CALLS[0] + search.LIVE_CALLS[0] > live_before,
             "tokens": run.tokens_in + run.tokens_out,
             "llm_calls": run.llm_calls,
             "search_calls": run.search_calls,
@@ -180,7 +228,10 @@ def run_topic(item: dict[str, Any]) -> dict[str, Any]:
             "invalid_citations_removed": dropped,
         }
         if report is not None:
-            result.update(evaluate_report(run_id, report))
+            try:
+                result.update(evaluate_report(run_id, report))
+            except Exception as exc:  # one failed judge pass must not stop the whole eval
+                result["error"] = f"judge: {type(exc).__name__}: {exc}"[:300]
     return result
 
 
@@ -314,6 +365,22 @@ def run_reviewer_eval() -> dict[str, Any]:
 # ---- report -------------------------------------------------------------------------------------
 
 
+def prune_cache() -> None:
+    """After a full run, delete cache files no request used (answers to older prompts), so the
+    committed cache holds exactly what reproduces these results."""
+    from app import llm, search
+
+    used = {p.resolve() for p in llm.USED_CACHE | search.USED_CACHE}
+    cache = Path(os.environ["EVAL_CACHE_DIR"])
+    removed = 0
+    for sub in ("llm", "tavily"):
+        for path in (cache / sub).glob("*.json"):
+            if path.resolve() not in used:
+                path.unlink()
+                removed += 1
+    print(f"Pruned {removed} unused cache file(s).", flush=True)
+
+
 def percentile(values: list[float], p: float) -> float | None:
     if not values:
         return None
@@ -346,8 +413,9 @@ def aggregate(topics: list[dict[str, Any]]) -> dict[str, Any]:
         "distinct_domains_mean": round(statistics.mean(t["distinct_domains"] for t in done), 1)
         if done
         else None,
-        "seconds_p50": percentile([t["seconds"] for t in topics], 0.5),
-        "seconds_p95": percentile([t["seconds"] for t in topics], 0.95),
+        "seconds_p50": percentile([t["seconds"] for t in topics if t.get("live")], 0.5),
+        "seconds_p95": percentile([t["seconds"] for t in topics if t.get("live")], 0.95),
+        "live_topics": sum(1 for t in topics if t.get("live")),
         "tokens_mean": round(statistics.mean(t["tokens"] for t in topics)) if topics else None,
         "cost_usd_mean": round(statistics.mean(t["cost_usd"] for t in topics), 4)
         if topics
@@ -394,7 +462,12 @@ def write_markdown(data: dict[str, Any], path: Path) -> None:
             f"| Plan coverage | {pct(a['plan_coverage'])} |",
             f"| Distinct domains per report (mean) | {a['distinct_domains_mean']} |",
             f"| Invalid citations caught and removed by citation mapping | {a['invalid_citations_removed']} |",
-            f"| Run time p50 / p95 (s, free-tier rate limits) | {a['seconds_p50']} / {a['seconds_p95']} |",
+            (
+                f"| Run time p50 / p95 (s, free-tier rate limits) | {a['seconds_p50']} / "
+                f"{a['seconds_p95']} (over {a['live_topics']} live topics) |"
+                if a.get("live_topics")
+                else "| Run time p50 / p95 | replayed from cache – live timing is in the README |"
+            ),
             f"| Tokens per run (mean) | {a['tokens_mean']:,} |",
             f"| Est. paid-tier cost per run (mean / p95) | ${a['cost_usd_mean']:.3f} / ${a['cost_usd_p95']:.3f} |",
             f"| Tavily credits per run (mean) | {a['tavily_credits_mean']} |",
@@ -421,16 +494,21 @@ def write_markdown(data: dict[str, Any], path: Path) -> None:
         lines += [
             "## Per topic",
             "",
-            "| Topic | Type | Status | Claims | Supported (judge) | Coverage | Domains | Time (s) | Cost |",
+            "| Topic | Type | Status | Claims | Supported (judge) | Coverage | Domains | Time (s)* | Cost |",
             "|---|---|---|---|---|---|---|---|---|",
         ]
         for t in data["topics"]:
             lines.append(
                 f"| {t['topic']} | {t['report_type']} | {t['status']} | {t.get('claims', '–')} | "
                 f"{pct(t.get('claim_support_rate'))} | {pct(t.get('plan_coverage'))} | "
-                f"{t.get('distinct_domains', '–')} | {t['seconds']} | ${t['cost_usd']:.3f} |"
+                f"{t.get('distinct_domains', '–')} | "
+                f"{t['seconds'] if t.get('live') else 'replay'} | ${t['cost_usd']:.3f} |"
             )
-        lines.append("")
+        lines += [
+            "",
+            '\\* Wall-clock time of a live run; "replay" means every answer came from `eval/cache/`.',
+            "",
+        ]
     lines += [
         "## Method",
         "",
@@ -438,8 +516,12 @@ def write_markdown(data: dict[str, Any], path: Path) -> None:
         "(`EVAL_AUTO_APPROVE`, demo mode only) on a separate `research_eval` database.",
         "- Claim support is judged by a separate LLM pass with its own prompt, against the quoted "
         "notes each claim cites – not by the in-graph reviewer.",
-        "- Costs use paid-tier list prices (Gemini Flash tokens, Tavily credits) even though the "
-        "runs used free tiers. Run times include free-tier rate-limit waits.",
+        "- Costs use paid-tier list prices (Tavily credits, and Gemini tokens at the configured "
+        "`LLM_PRICE_PER_MTOK_*`, i.e. the production model's price) even though the runs used free "
+        "tiers. Run times include free-tier rate-limit waits.",
+        "- The model is the one shown above. The app's default is `gemini-3.6-flash`; the "
+        "evaluation used a Flash-Lite model when the free tier's daily quota for the default "
+        "model (20 requests) was too small for ~150 requests.",
         "- LLM and Tavily responses are cached in `eval/cache/`, so `make eval` reproduces these "
         "numbers without keys. Delete the cache to measure again.",
     ]
@@ -451,6 +533,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--only", choices=["topics", "reviewer"])
     parser.add_argument("--mock", action="store_true")
     parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument(
+        "--topics", default="", help="comma-separated topic ids to (re-)run; merged into results"
+    )
     args = parser.parse_args(argv)
     configure(args.mock, args.only == "reviewer")
 
@@ -478,9 +563,13 @@ def main(argv: list[str] | None = None) -> int:
         data["reviewer"] = run_reviewer_eval()
         print(f"  caught {data['reviewer']['caught']}/{data['reviewer']['drafts']}", flush=True)
     if args.only in (None, "topics"):
+        reset_database()
         topics = yaml.safe_load((ROOT / "topics.yaml").read_text(encoding="utf-8"))["topics"]
         if args.limit:
             topics = topics[: args.limit]
+        wanted = [t for t in args.topics.split(",") if t]
+        if wanted:
+            topics = [t for t in topics if t["id"] in wanted]
         results = []
         for i, item in enumerate(topics, start=1):
             print(f"[{i}/{len(topics)}] {item['topic']}", flush=True)
@@ -490,9 +579,30 @@ def main(argv: list[str] | None = None) -> int:
                 f"{result['seconds']}s · ${result['cost_usd']:.3f}",
                 flush=True,
             )
+            if result.get("error"):
+                print(f"  error: {result['error']}", flush=True)
             results.append(result)
+            if "daily quota" in (result.get("error") or ""):
+                print(
+                    "Stopping: the LLM's daily quota is used up. Re-run later; answers so far are "
+                    "cached, so the next run continues where this one stopped.",
+                    flush=True,
+                )
+                break
+        if wanted:  # merge the re-run topics into the previous results, in topics.yaml order
+            by_id = {t["id"]: t for t in data["topics"]} | {r["id"]: r for r in results}
+            order = [
+                t["id"]
+                for t in yaml.safe_load((ROOT / "topics.yaml").read_text(encoding="utf-8"))[
+                    "topics"
+                ]
+            ]
+            results = [by_id[i] for i in order if i in by_id]
         data["topics"] = results
         data["aggregate"] = aggregate(results)
+    clean = all(not t.get("error") for t in data["topics"]) and len(data["topics"]) == 15
+    if args.only is None and not args.limit and not args.topics and clean:
+        prune_cache()  # only after a complete, error-free run
     out.with_suffix(".json").write_text(
         json.dumps(data, indent=2, default=str) + "\n", encoding="utf-8"
     )

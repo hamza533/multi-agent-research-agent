@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     tavily_api_key: str = ""
     search_provider: Literal["tavily", "mock"] = "tavily"
     mock_search_delay_seconds: float = 0.0  # tests only: makes mocked research take time
+    mock_llm_delay_seconds: float = 0.0  # e2e only: makes mocked LLM answers take time
 
     # Tracing (Langfuse Cloud; off unless both keys are set)
     langfuse_public_key: str = ""

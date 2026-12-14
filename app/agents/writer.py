@@ -122,7 +122,7 @@ def _prompt(
     lines += ["", "Approved sub-questions:"]
     lines += [f"- {sid}: {q}" for sid, q in questions.items()]
     lines += ["", "Use these body section headings, in order: " + "; ".join(plan.outline)]
-    gaps = [questions.get(s, s) for s, r in research.items() if r.get("status") != "done"]
+    gaps = [questions.get(s, s) for s, r in sorted(research.items()) if r.get("status") != "done"]
     if gaps:
         lines += [
             "",
@@ -190,7 +190,9 @@ def run_writer(
             },
         )
         questions = {sq["id"]: sq["question"] for sq in plan.sub_questions}
-        gaps = [questions.get(s, s) for s, r in research.items() if r.get("status") != "done"]
+        gaps = [
+            questions.get(s, s) for s, r in sorted(research.items()) if r.get("status") != "done"
+        ]
         sections: list[tuple[str, str, list[str]]] = [(SUMMARY, "text", draft.executive_summary)]
         sections += [
             (s.heading.strip()[:150] or "Findings", "text", s.paragraphs) for s in draft.sections

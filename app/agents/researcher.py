@@ -15,7 +15,7 @@ import time
 import uuid
 from typing import Any
 
-from sqlalchemy import delete, func, select, text
+from sqlalchemy import delete, select, text
 
 from app import budget, events, llm, search, tracing, untrusted
 from app.agents.planner import depth_profile
@@ -121,13 +121,13 @@ def _select(
     return chosen
 
 
-def _next_note_numbers(session: Any, run_uuid: uuid.UUID, count: int) -> list[int]:
-    # Parallel researchers number their notes from one sequence per run.
-    session.execute(text("SELECT pg_advisory_xact_lock(hashtext(:k))"), {"k": f"notes:{run_uuid}"})
-    top = session.scalar(
-        select(func.coalesce(func.max(Note.num), 0)).where(Note.run_id == run_uuid)
-    )
-    return list(range(int(top or 0) + 1, int(top or 0) + 1 + count))
+def note_numbers(sq_id: str, round_: int, count: int) -> list[int]:
+    """Note numbers depend only on the sub-question and round – sq3's notes are 301, 302, … in the
+    first round and 1301, 1302, … in the next – never on which parallel researcher finished first.
+    That keeps the writer's and reviewer's prompts identical across runs (eval cache replay)."""
+    index = int("".join(ch for ch in sq_id if ch.isdigit()) or 0)
+    base = round_ * 1000 + index * 100
+    return list(range(base + 1, base + 1 + min(count, 99)))
 
 
 def run_researcher(run_id: str, sq: dict[str, Any], round_: int) -> dict[str, Any]:
@@ -136,8 +136,13 @@ def run_researcher(run_id: str, sq: dict[str, Any], round_: int) -> dict[str, An
         run = session.get(Run, run_uuid)
         assert run is not None
         options = dict(run.options)
+        # Only earlier rounds: what other researchers save in this round depends on timing.
         existing_domains = sorted(
-            set(session.scalars(select(Source.domain).where(Source.run_id == run_uuid)))
+            set(
+                session.scalars(
+                    select(Source.domain).where(Source.run_id == run_uuid, Source.round < round_)
+                )
+            )
         )
     rules = dict(options.get("rules") or {})
     _, per_q, _ = depth_profile(options.get("depth", "standard"))
@@ -230,8 +235,12 @@ def run_researcher(run_id: str, sq: dict[str, Any], round_: int) -> dict[str, An
 
         notes_saved = 0
         if saved:
+            # Sources are numbered 1..n inside this prompt (not by database ID), so the prompt
+            # doesn't depend on what other researchers saved first.
+            local = {i: (sid, src, page) for i, (sid, src, page) in enumerate(saved, start=1)}
             wrapped = "\n\n".join(
-                untrusted.wrap(sid, src.domain, src.title, page) for sid, src, page in saved
+                untrusted.wrap(i, src.domain, src.title, page)
+                for i, (_, src, page) in local.items()
             )
             draft = llm.structured(
                 NotesDraft,
@@ -241,20 +250,24 @@ def run_researcher(run_id: str, sq: dict[str, Any], round_: int) -> dict[str, An
                 prompt=f"Sub-question: {sq['question']}\n\nPages:\n{wrapped}",
                 mock={
                     "sub_question": sq,
-                    "sources": [{"id": sid, "text": page} for sid, _, page in saved],
+                    "sources": [{"id": i, "text": page} for i, (_, _, page) in local.items()],
                 },
             )
-            by_id = {sid: page for sid, _, page in saved}
             accepted = []
             for note in draft.notes:
-                page = by_id.get(note.source_id)
+                entry = local.get(note.source_id)
                 quote = " ".join(note.quote.split())
                 # The quote must be real text from that page, or the note is dropped.
-                if page is None or len(quote) > 300 or not untrusted.quote_in_text(quote, page):
+                if (
+                    entry is None
+                    or len(quote) > 300
+                    or not untrusted.quote_in_text(quote, entry[2])
+                ):
                     continue
-                accepted.append(note.model_copy(update={"quote": quote}))
+                accepted.append(note.model_copy(update={"quote": quote, "source_id": entry[0]}))
+            accepted = accepted[:99]
+            numbers = note_numbers(sq["id"], round_, len(accepted))
             with session_scope() as session:
-                numbers = _next_note_numbers(session, run_uuid, len(accepted))
                 for num, note in zip(numbers, accepted, strict=True):
                     session.add(
                         Note(

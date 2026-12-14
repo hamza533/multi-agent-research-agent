@@ -1,0 +1,1 @@
+{"value": {"verdicts": [{"claim_id": "c1", "support": "unsupported", "reason": "The text states Docusaurus has built-in versioning, but does not mention Astro or Hugo having it."}, {"claim_id": "c2", "support": "supported", "reason": "The quote directly confirms Hugo builds large sites quickly because it is a single compiled Go binary."}]}, "tokens_in": 268, "tokens_out": 117}

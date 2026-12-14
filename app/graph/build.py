@@ -9,8 +9,12 @@ Changing node names, edges or state keys can break resuming paused runs: bump GR
 """
 
 import operator
+import os
 import threading
+import time
 import uuid
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import UTC, datetime
 from typing import Annotated, Any, Literal, TypedDict
 
@@ -49,10 +53,11 @@ class ResearchState(TypedDict, total=False):
     log: Annotated[list[str], operator.add]
 
 
-class ResearchTask(TypedDict):
+class ResearchTask(TypedDict, total=False):
     run_id: str
     sub_question: dict[str, Any]
     round: int
+    order: int  # position in this fan-out (older checkpoints don't have it)
 
 
 def _budgets(run_id: str) -> dict[str, Any]:
@@ -130,11 +135,39 @@ def research_slots() -> threading.BoundedSemaphore:
         return _slots
 
 
+_turns: dict[tuple[str, int], int] = {}
+_turn_cond = threading.Condition()
+
+
+@contextmanager
+def research_turn(run_id: str, round_: int, order: int) -> Iterator[None]:
+    """With EVAL_ORDERED_RESEARCH set (make eval only), researchers of a round run strictly in
+    sub-question order, so de-duplication between them – and so every prompt – is the same on
+    every run and the eval cache replays exactly. Production keeps the parallel scheduling."""
+    if not os.environ.get("EVAL_ORDERED_RESEARCH"):
+        yield
+        return
+    key = (run_id, round_)
+    deadline = time.monotonic() + 900
+    with _turn_cond:
+        while _turns.get(key, 0) < order and time.monotonic() < deadline:
+            _turn_cond.wait(timeout=1.0)
+    try:
+        yield
+    finally:
+        with _turn_cond:
+            _turns[key] = max(_turns.get(key, 0), order + 1)
+            _turn_cond.notify_all()
+
+
 def researcher_node(task: ResearchTask) -> dict[str, Any]:
     sq = task["sub_question"]
     events.emit(task["run_id"], "node.queued", {"node": "researcher", "sub_question_id": sq["id"]})
     try:
-        with research_slots():
+        with (
+            research_turn(task["run_id"], task["round"], int(task.get("order", 0))),
+            research_slots(),
+        ):
             result = researcher.run_researcher(task["run_id"], sq, task["round"])
     except BudgetExceeded as exc:
         events.emit(
@@ -278,10 +311,10 @@ def fan_out(state: ResearchState) -> list[Send]:
     run_id = state["run_id"]
     wanted = set(state.get("targets") or [])
     round_ = int(state.get("research_round") or 0)
+    chosen = [sq for sq in _sub_questions(run_id, state["plan_version"]) if sq["id"] in wanted]
     return [
-        Send("researcher", {"run_id": run_id, "sub_question": sq, "round": round_})
-        for sq in _sub_questions(run_id, state["plan_version"])
-        if sq["id"] in wanted
+        Send("researcher", {"run_id": run_id, "sub_question": sq, "round": round_, "order": i})
+        for i, sq in enumerate(chosen)
     ]
 
 

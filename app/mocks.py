@@ -354,6 +354,9 @@ def _review(ctx: dict[str, Any]) -> ReviewDraft:
 
 
 def respond(schema: type[M], agent: str, prompt: str, ctx: dict[str, Any]) -> tuple[M, int, int]:
+    delay = get_settings().mock_llm_delay_seconds
+    if delay:
+        time.sleep(delay)
     builders: dict[type[BaseModel], Any] = {
         PlanDraft: _plan,
         NotesDraft: _notes,
