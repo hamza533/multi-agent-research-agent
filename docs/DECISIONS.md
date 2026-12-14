@@ -28,6 +28,10 @@ Short entries: "chose X over Y because Z". Newest last within each section.
 - **Reviewer routing**: unsupported claims → writer (with the failing claims and reasons); otherwise an uncovered sub-question with no evidence, or fewer than `MIN_DISTINCT_DOMAINS` domains → another research round for those sub-questions excluding domains already used; otherwise → human. Each route uses one of `MAX_REVISION_LOOPS`.
 - **Mocks plant two problems in every first draft** (a claim its note doesn't support and a citation to a note that doesn't exist): every test and e2e run exercises citation dropping, the reviewer and the revision loop. Mock sources use reserved `.example` domains so they can't pass for real research.
 - **M2–M4 built on one branch**: the milestone plan asked for stub nodes in M2, but stubs would have been thrown away a few hours later; the graph, durability test and real agents landed together with tests for each milestone's "done when".
+- **Evaluation on `gemini-3.5-flash-lite`, priced at `gemini-3.6-flash` rates**: the owner's free key allows 20 requests a day for 3.6 Flash and the eval needs ~150; the owner chose Flash-Lite over enabling billing or spreading the eval over a week. Costs stay priced at the default model so they show what production would cost.
+- **Explicit Langfuse generation spans over the LangChain callback**: the same span for mock and real calls, with tokens and the paid-tier cost from our own accounting (what the UI shows). Checked on Langfuse Cloud: a quick run is ~20 observations.
+- **Order-independent prompts** (sources numbered 1..n inside each researcher prompt, notes numbered per sub-question and round – N301 –, gap rounds exclude only earlier rounds' domains) plus, in the eval only, researchers run in sub-question order and recency uses a frozen date: the eval cache then replays every topic exactly with no keys (verified field by field).
+- **A daily-quota 429 stops at once** (`QuotaExhausted`, dead-lettered) instead of retrying for minutes; dropped connections are retried like 5xx.
 
 ## Graph versions
 | Version | Change | Paused runs from the previous version |

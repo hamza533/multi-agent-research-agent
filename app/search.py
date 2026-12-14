@@ -132,10 +132,19 @@ def reputation(domain: str) -> float:
     return 0.65
 
 
+def reference_now() -> datetime:
+    """'Now' for recency scoring and filters. EVAL_REFERENCE_DATE (set by `make eval`) freezes it,
+    so cached search results are ranked the same way on every re-run."""
+    fixed = os.environ.get("EVAL_REFERENCE_DATE")
+    if fixed:
+        return datetime.fromisoformat(fixed).replace(tzinfo=UTC)
+    return datetime.now(UTC)
+
+
 def recency(published_at: datetime | None, recency_months: int | None) -> float:
     if published_at is None:
         return 0.5
-    age_days = max(0.0, (datetime.now(UTC) - published_at).total_seconds() / 86400)
+    age_days = max(0.0, (reference_now() - published_at).total_seconds() / 86400)
     horizon = (recency_months or 24) * 30.4
     return max(0.0, 1.0 - age_days / max(horizon, 30.0))
 
@@ -161,7 +170,7 @@ def passes_rules(hit: Hit, rules: dict[str, Any]) -> bool:
         return False
     months = rules.get("recency_months")
     if months and hit.published_at is not None:
-        age_days = (datetime.now(UTC) - hit.published_at).days
+        age_days = (reference_now() - hit.published_at).days
         if age_days > months * 31:
             return False
     return not hit.url.lower().endswith((".pdf", ".zip", ".mp4"))
@@ -199,6 +208,10 @@ def with_retry(call: Callable[[], T], what: str, attempts: int = 3, base: float 
     raise ToolFailed(what)  # pragma: no cover
 
 
+USED_CACHE: set[Path] = set()  # cache files read or written in this process (eval pruning)
+LIVE_CALLS = [0]  # Tavily calls made because the eval cache had no answer
+
+
 def _cached(kind: str, request: Any, call: Callable[[], Any]) -> Any:
     """With EVAL_CACHE_DIR set (make eval), Tavily responses are stored by a hash of the request
     and replayed later, so committed results reproduce without spending credits."""
@@ -207,9 +220,11 @@ def _cached(kind: str, request: Any, call: Callable[[], Any]) -> Any:
         return call()
     key = hashlib.sha256(json.dumps([kind, request], sort_keys=True).encode()).hexdigest()
     path = Path(directory) / "tavily" / f"{key}.json"
+    USED_CACHE.add(path)
     if path.exists():
         return json.loads(path.read_text(encoding="utf-8"))
     result = call()
+    LIVE_CALLS[0] += 1
     if kind == "extract" and isinstance(result, dict):  # keep the committed cache small
         result = {
             "results": [

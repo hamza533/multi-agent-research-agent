@@ -1,0 +1,2935 @@
+{
+ "format": 1,
+ "run": {
+  "topic": "EU AI Act obligations for small SaaS companies",
+  "options": {
+   "depth": "standard",
+   "focus": "Founders of a 20-person B2B SaaS selling into the EU that uses LLM features in its product",
+   "rules": {
+    "region": null,
+    "language": null,
+    "recency_months": 12,
+    "allowed_domains": [],
+    "blocked_domains": []
+   },
+   "report_type": "overview"
+  },
+  "status": "approved",
+  "budgets": {
+   "max_tokens": 600000,
+   "max_minutes": 20,
+   "max_sources": 40,
+   "max_cost_usd": "1.00",
+   "max_llm_calls": 60,
+   "max_revision_loops": 2,
+   "min_distinct_domains": 4,
+   "research_concurrency": 2,
+   "max_sources_per_question": 6
+  },
+  "tokens_in": 38173,
+  "tokens_out": 6180,
+  "llm_calls": 10,
+  "search_calls": 10,
+  "extract_calls": 5,
+  "tavily_credits": 15.0,
+  "active_seconds": 514.169056,
+  "partial_reason": null,
+  "est_cost_usd": "0.2238",
+  "created_at": "2026-12-09T18:19:22.204554+00:00",
+  "finished_at": "2026-12-09T18:28:43.676392+00:00"
+ },
+ "plan": {
+  "version": 1,
+  "sub_questions": [
+   {
+    "id": "sq1",
+    "intents": [
+     "EU AI Act risk classification B2B SaaS LLM",
+     "is third party LLM considered high risk EU AI Act"
+    ],
+    "question": "What risk classification does the EU AI Act assign to B2B SaaS applications incorporating third-party LLM features?"
+   },
+   {
+    "id": "sq2",
+    "intents": [
+     "EU AI Act transparency obligations limited risk AI",
+     "General purpose AI model requirements EU AI Act 2024"
+    ],
+    "question": "What specific compliance obligations apply to providers of limited-risk or general-purpose AI models under the EU AI Act?"
+   },
+   {
+    "id": "sq3",
+    "intents": [
+     "EU AI Act exemptions for startups SMEs",
+     "EU AI Act SME support compliance grace period"
+    ],
+    "question": "Are there exemptions, grace periods, or proportionality measures for small and medium-sized enterprises (SMEs) or startups in the EU AI Act?"
+   },
+   {
+    "id": "sq4",
+    "intents": [
+     "EU AI Act penalties fines non compliance SaaS",
+     "EU AI Act enforcement timeline effective dates"
+    ],
+    "question": "What are the penalties and enforcement timelines for non-compliance with the EU AI Act for foreign or non-EU based SaaS companies?"
+   },
+   {
+    "id": "sq5",
+    "intents": [
+     "EU AI Act technical documentation requirements for startups",
+     "how SaaS companies prepare for EU AI Act compliance"
+    ],
+    "question": "What practical steps and technical documentation must a SaaS startup implement to meet EU AI Act requirements?"
+   }
+  ],
+  "outline": [
+   "Introduction to the EU AI Act for B2B SaaS Founders",
+   "Determining Your AI System Risk Tier and LLM Classification",
+   "Core Compliance Obligations for General-Purpose and Limited-Risk AI",
+   "SME Exemptions, Proportionality, and Enforcement Timelines",
+   "Actionable Roadmap for EU AI Act Readiness"
+  ],
+  "estimate": {
+   "tokens": 96600,
+   "sources": 25,
+   "cost_usd": "0.36",
+   "llm_calls": 10,
+   "minutes_low": 2,
+   "minutes_high": 3,
+   "sub_questions": 5,
+   "tavily_credits": 15
+  },
+  "approved_at": "2026-12-09T18:19:45.062737+00:00"
+ },
+ "sources": [
+  {
+   "id": 25,
+   "sub_question_id": "sq3",
+   "canonical_url": "https://legalithm.com/en/blog/eu-ai-act-compliance-guide-startups-smes",
+   "url": "https://www.legalithm.com/en/blog/eu-ai-act-compliance-guide-startups-smes",
+   "title": "EU AI Act for Startups and SMEs: Compliance Guide",
+   "domain": "legalithm.com",
+   "published_at": null,
+   "quality_score": 0.683,
+   "round": 0
+  },
+  {
+   "id": 26,
+   "sub_question_id": "sq3",
+   "canonical_url": "https://conformy.io/en/ai-act-startups",
+   "url": "https://conformy.io/en/ai-act-startups",
+   "title": "EU AI Act for startups and SMEs \u2014 Guide 2026 | Conformy",
+   "domain": "conformy.io",
+   "published_at": null,
+   "quality_score": 0.679,
+   "round": 0
+  },
+  {
+   "id": 27,
+   "sub_question_id": "sq3",
+   "canonical_url": "https://dilaig.com/en/blog/eu-ai-act-startups-smes-obligations-exemptions",
+   "url": "https://www.dilaig.com/en/blog/eu-ai-act-startups-smes-obligations-exemptions",
+   "title": "EU AI Act for Startups and SMEs: Simplified Obligations and Exemptions- DILAIG",
+   "domain": "dilaig.com",
+   "published_at": null,
+   "quality_score": 0.671,
+   "round": 0
+  },
+  {
+   "id": 28,
+   "sub_question_id": "sq3",
+   "canonical_url": "https://praxikon.com/en/posts/eu-ai-act-impact-startups-smes",
+   "url": "https://www.praxikon.com/en/posts/eu-ai-act-impact-startups-smes",
+   "title": "EU AI Act impact on startups & SMEs: guide | Praxikon",
+   "domain": "praxikon.com",
+   "published_at": null,
+   "quality_score": 0.644,
+   "round": 0
+  },
+  {
+   "id": 29,
+   "sub_question_id": "sq3",
+   "canonical_url": "https://setaicomply.com/resources/best-eu-ai-act-compliance-software-smes",
+   "url": "https://www.setaicomply.com/resources/best-eu-ai-act-compliance-software-smes",
+   "title": "Best EU AI Act compliance software for SMEs in 2026 \u2014 SetAIComply",
+   "domain": "setaicomply.com",
+   "published_at": null,
+   "quality_score": 0.637,
+   "round": 0
+  },
+  {
+   "id": 30,
+   "sub_question_id": "sq1",
+   "canonical_url": "https://tesseraai.cloud/en/blog/ai-act-compliance-llm-inference-2026",
+   "url": "https://tesseraai.cloud/en/blog/ai-act-compliance-llm-inference-2026",
+   "title": "AI Act LLM Inference: Compliance & Deployment Guide",
+   "domain": "tesseraai.cloud",
+   "published_at": null,
+   "quality_score": 0.68,
+   "round": 0
+  },
+  {
+   "id": 31,
+   "sub_question_id": "sq1",
+   "canonical_url": "https://eullm.eu/blog/eu-ai-act-what-it-means-for-your-organization",
+   "url": "https://www.eullm.eu/blog/eu-ai-act-what-it-means-for-your-organization",
+   "title": "The EU AI Act: What It Means for Your Organization | EuLLM",
+   "domain": "eullm.eu",
+   "published_at": null,
+   "quality_score": 0.658,
+   "round": 0
+  },
+  {
+   "id": 32,
+   "sub_question_id": "sq1",
+   "canonical_url": "https://drel.ai/blog/eu-ai-act-risk-tiers-your-system",
+   "url": "https://drel.ai/blog/eu-ai-act-risk-tiers-your-system",
+   "title": "Is your AI system high-risk under the EU AI Act? | Drel",
+   "domain": "drel.ai",
+   "published_at": null,
+   "quality_score": 0.649,
+   "round": 0
+  },
+  {
+   "id": 33,
+   "sub_question_id": "sq1",
+   "canonical_url": "https://typingmind.com/skills/lawve-ai-eu-ai-act-high-risk-classifier-oliver-schmidt-prietz",
+   "url": "https://www.typingmind.com/skills/lawve-ai-eu-ai-act-high-risk-classifier-oliver-schmidt-prietz",
+   "title": "Eu Ai Act High Risk Classifier Oliver Schmidt Prietz by lawve-ai \u2014 AI Skill for Any LLM | TypingMind",
+   "domain": "typingmind.com",
+   "published_at": null,
+   "quality_score": 0.647,
+   "round": 0
+  },
+  {
+   "id": 34,
+   "sub_question_id": "sq1",
+   "canonical_url": "https://llmsecurityreview.com/posts/eu-ai-act-obligations-for-high-risk-llm-applications",
+   "url": "https://llmsecurityreview.com/posts/eu-ai-act-obligations-for-high-risk-llm-applications",
+   "title": "EU AI Act Obligations for High-Risk LLM Applications \u00b7 LLM Security Review",
+   "domain": "llmsecurityreview.com",
+   "published_at": null,
+   "quality_score": 0.632,
+   "round": 0
+  },
+  {
+   "id": 35,
+   "sub_question_id": "sq2",
+   "canonical_url": "https://digital-strategy.ec.europa.eu/en/faqs/navigating-ai-act",
+   "url": "https://digital-strategy.ec.europa.eu/en/faqs/navigating-ai-act",
+   "title": "Navigating the AI Act | Shaping Europe\u2019s digital future",
+   "domain": "digital-strategy.ec.europa.eu",
+   "published_at": null,
+   "quality_score": 0.748,
+   "round": 0
+  },
+  {
+   "id": 36,
+   "sub_question_id": "sq2",
+   "canonical_url": "https://confir.eu/ai-risk-classification/limited-risk",
+   "url": "https://confir.eu/ai-risk-classification/limited-risk",
+   "title": "Limited-Risk AI: Article 50 Transparency Obligations",
+   "domain": "confir.eu",
+   "published_at": null,
+   "quality_score": 0.71,
+   "round": 0
+  },
+  {
+   "id": 37,
+   "sub_question_id": "sq2",
+   "canonical_url": "https://blckalpaca.at/en/knowledge-base/ai-agents/eu-ai-act-for-ai-agents/article-50-eu-ai-act-an-overview-of-the-transparency-obligations",
+   "url": "https://blckalpaca.at/en/knowledge-base/ai-agents/eu-ai-act-for-ai-agents/article-50-eu-ai-act-an-overview-of-the-transparency-obligations",
+   "title": "Article 50 EU AI Act: An Overview of the Transparency Obligations",
+   "domain": "blckalpaca.at",
+   "published_at": null,
+   "quality_score": 0.707,
+   "round": 0
+  },
+  {
+   "id": 38,
+   "sub_question_id": "sq2",
+   "canonical_url": "https://montro.io/blog/eu-ai-act-risk-tiers-explained",
+   "url": "https://montro.io/blog/eu-ai-act-risk-tiers-explained",
+   "title": "EU AI Act Risk Tiers Explained | Montro",
+   "domain": "montro.io",
+   "published_at": null,
+   "quality_score": 0.705,
+   "round": 0
+  },
+  {
+   "id": 39,
+   "sub_question_id": "sq4",
+   "canonical_url": "https://eucompliance.org/eu-ai-act/timeline",
+   "url": "https://eucompliance.org/eu-ai-act/timeline",
+   "title": "EU AI Act timeline and deadlines, as amended in 2026 \u00b7 EUCompliance",
+   "domain": "eucompliance.org",
+   "published_at": null,
+   "quality_score": 0.711,
+   "round": 0
+  },
+  {
+   "id": 40,
+   "sub_question_id": "sq4",
+   "canonical_url": "https://legiscope.com/blog/eu-ai-act-effective-dates-phases-2024-2027.html",
+   "url": "https://www.legiscope.com/blog/eu-ai-act-effective-dates-phases-2024-2027.html",
+   "title": "EU AI Act Effective Dates: Compliance Phases 2024-2027",
+   "domain": "legiscope.com",
+   "published_at": null,
+   "quality_score": 0.71,
+   "round": 0
+  },
+  {
+   "id": 41,
+   "sub_question_id": "sq4",
+   "canonical_url": "https://sysart.consulting/eu-ai-act/timeline",
+   "url": "https://sysart.consulting/eu-ai-act/timeline",
+   "title": "EU AI Act Timeline: Key Dates and Deadlines | SysArt",
+   "domain": "sysart.consulting",
+   "published_at": null,
+   "quality_score": 0.708,
+   "round": 0
+  },
+  {
+   "id": 42,
+   "sub_question_id": "sq4",
+   "canonical_url": "https://agenticpress.org/entity/eu-ai-act-deadlines",
+   "url": "https://agenticpress.org/entity/eu-ai-act-deadlines",
+   "title": "EU AI Act Enforcement Deadlines (2026) \u2014 Verified Deadlines & Replacements | AgenticPress",
+   "domain": "agenticpress.org",
+   "published_at": null,
+   "quality_score": 0.707,
+   "round": 0
+  },
+  {
+   "id": 43,
+   "sub_question_id": "sq4",
+   "canonical_url": "https://softadvice.eu/regulation/eu-ai-act-timeline",
+   "url": "https://www.softadvice.eu/regulation/eu-ai-act-timeline",
+   "title": "EU AI Act timeline, with the AI Omnibus changes | SoftAdvice",
+   "domain": "softadvice.eu",
+   "published_at": null,
+   "quality_score": 0.706,
+   "round": 0
+  },
+  {
+   "id": 44,
+   "sub_question_id": "sq5",
+   "canonical_url": "https://saas-review-hub.contentwave.net/article/eu-ai-act-enforcement-starts-oct-2026-urgent-steps-for-saas-vendors",
+   "url": "https://saas-review-hub.contentwave.net/article/eu-ai-act-enforcement-starts-oct-2026-urgent-steps-for-saas-vendors",
+   "title": "EU AI Act: How SaaS Vendors Should Prepare | SaaS Review Hub",
+   "domain": "saas-review-hub.contentwave.net",
+   "published_at": null,
+   "quality_score": 0.705,
+   "round": 0
+  },
+  {
+   "id": 45,
+   "sub_question_id": "sq5",
+   "canonical_url": "https://european-saas.eu/blog/eu-ai-act-compliance-saas-2026",
+   "url": "https://www.european-saas.eu/blog/eu-ai-act-compliance-saas-2026",
+   "title": "EU AI Act Compliance for SaaS: What Founders Need to Do in 2026 | European SaaS",
+   "domain": "european-saas.eu",
+   "published_at": null,
+   "quality_score": 0.699,
+   "round": 0
+  },
+  {
+   "id": 46,
+   "sub_question_id": "sq5",
+   "canonical_url": "https://promactinfo.com/blogs/eu-ai-act-compliance-guide-for-saas-what-businesses-must-do-before-august-2026",
+   "url": "https://promactinfo.com/blogs/eu-ai-act-compliance-guide-for-saas-what-businesses-must-do-before-august-2026",
+   "title": "EU AI Act Compliance Guide for SaaS: What Businesses Must Do Before August 2026 | Promact Infotech",
+   "domain": "promactinfo.com",
+   "published_at": null,
+   "quality_score": 0.694,
+   "round": 0
+  },
+  {
+   "id": 47,
+   "sub_question_id": "sq5",
+   "canonical_url": "https://concertocompliance.com/blog/eu-ai-act-what-saas-companies-need-to-know",
+   "url": "https://www.concertocompliance.com/blog/eu-ai-act-what-saas-companies-need-to-know",
+   "title": "EU AI Act Compliance for SaaS: Risk Tiers, Timeline, and What to Do Now | Concerto Compliance Blog",
+   "domain": "concertocompliance.com",
+   "published_at": null,
+   "quality_score": 0.686,
+   "round": 0
+  }
+ ],
+ "notes": [
+  {
+   "num": 101,
+   "sub_question_id": "sq1",
+   "source_id": 30,
+   "quote": "The EU AI Act (Regulation (EU) 2024/1689) classifies most large language models as General-Purpose AI (GPAI), not high-risk systems by default.",
+   "summary": "The EU AI Act classifies most large language models as general-purpose AI rather than high-risk systems by default.",
+   "relevance": 0.95,
+   "round": 0
+  },
+  {
+   "num": 102,
+   "sub_question_id": "sq1",
+   "source_id": 30,
+   "quote": "If they use the LLM for an Annex III high-risk task like employment screening or credit scoring, full deployer rules apply.",
+   "summary": "Deployers using an LLM for an Annex III high-risk task like employment screening or credit scoring are subject to full high-risk rules.",
+   "relevance": 0.95,
+   "round": 0
+  },
+  {
+   "num": 103,
+   "sub_question_id": "sq1",
+   "source_id": 34,
+   "quote": "If an LLM application doesn't fit any Annex III sector and doesn't perform profiling, it is typically limited-risk: internal chatbots, content generation tools, retrieval-augmented systems built over internal documents.",
+   "summary": "LLM applications that do not fit an Annex III sector or perform profiling are typically classified as limited-risk.",
+   "relevance": 0.9,
+   "round": 0
+  },
+  {
+   "num": 201,
+   "sub_question_id": "sq2",
+   "source_id": 37,
+   "quote": "Providers of AI systems that generate synthetic audio, image, video or text content must mark the outputs in a machine-readable format as artificially generated or manipulated.",
+   "summary": "Providers of generative AI models must mark synthetic audio, image, video, or text outputs in a machine-readable format.",
+   "relevance": 0.95,
+   "round": 0
+  },
+  {
+   "num": 202,
+   "sub_question_id": "sq2",
+   "source_id": 37,
+   "quote": "Where an AI system is designed to interact directly with natural persons, the provider must design and develop the system in such a way that the persons concerned are informed that they are interacting with an AI.",
+   "summary": "Providers of AI systems designed for direct interaction with natural persons must inform users that they are interacting with AI.",
+   "relevance": 0.9,
+   "round": 0
+  },
+  {
+   "num": 301,
+   "sub_question_id": "sq3",
+   "source_id": 25,
+   "quote": "The AI Act does not contain a general exemption for small businesses.",
+   "summary": "The EU AI Act does not provide a general or blanket exemption based on company size.",
+   "relevance": 1.0,
+   "round": 0
+  },
+  {
+   "num": 302,
+   "sub_question_id": "sq3",
+   "source_id": 25,
+   "quote": "For SMEs, including startups, fines are calculated as the lower of the fixed euro amount or the revenue percentage.",
+   "summary": "Fines for SMEs are proportional, using the lower of a fixed euro amount or a percentage of turnover.",
+   "relevance": 1.0,
+   "round": 0
+  },
+  {
+   "num": 303,
+   "sub_question_id": "sq3",
+   "source_id": 27,
+   "quote": "For micro and small enterprises, the Commission is required to develop simplified technical documentation forms tailored to their needs.",
+   "summary": "Micro and small enterprises are provided simplified technical documentation forms.",
+   "relevance": 1.0,
+   "round": 0
+  },
+  {
+   "num": 304,
+   "sub_question_id": "sq3",
+   "source_id": 27,
+   "quote": "Priority access: SMEs receive priority access to national sandboxes",
+   "summary": "SMEs are granted priority access to national AI regulatory sandboxes.",
+   "relevance": 1.0,
+   "round": 0
+  },
+  {
+   "num": 401,
+   "sub_question_id": "sq4",
+   "source_id": 40,
+   "quote": "Maximum fines reach \u20ac35 million or 7% of global turnover for prohibited practices.",
+   "summary": "Maximum penalties for prohibited AI practices reach up to 35 million euros or 7% of global turnover.",
+   "relevance": 1.0,
+   "round": 0
+  },
+  {
+   "num": 402,
+   "sub_question_id": "sq4",
+   "source_id": 40,
+   "quote": "Sanctions for Article 5 violations: up to \u20ac35M or 7% of global turnover (Article 99(3)).",
+   "summary": "Article 5 violations carry fines of up to 35 million euros or 7% of global turnover.",
+   "relevance": 1.0,
+   "round": 0
+  },
+  {
+   "num": 403,
+   "sub_question_id": "sq4",
+   "source_id": 40,
+   "quote": "Breach falls under Article 99(4): \u20ac15M or 3% of global turnover.",
+   "summary": "Transparency breaches fall under Article 99(4) with penalties up to 15 million euros or 3% of global turnover.",
+   "relevance": 0.9,
+   "round": 0
+  },
+  {
+   "num": 501,
+   "sub_question_id": "sq5",
+   "source_id": 44,
+   "quote": "The European Union's rules on foundation models and high\u2010risk systems focus on transparency, documentation, testing and ongoing monitoring\u2014areas that map directly onto core SaaS product, engineering and procurement practices.",
+   "summary": "EU AI Act rules for foundation models and high-risk systems center around transparency, documentation, testing, and continuous monitoring.",
+   "relevance": 0.95,
+   "round": 0
+  },
+  {
+   "num": 502,
+   "sub_question_id": "sq5",
+   "source_id": 44,
+   "quote": "Vendors will face short windows to deliver documentation to enterprise buyers; some will add \"regulatory compliance bundles\" that include model cards, test reports and audit support.",
+   "summary": "SaaS vendors may need to provide regulatory compliance bundles containing model cards, test reports, and audit support to enterprise buyers.",
+   "relevance": 0.9,
+   "round": 0
+  },
+  {
+   "num": 503,
+   "sub_question_id": "sq5",
+   "source_id": 47,
+   "quote": "For high-risk systems, you\u2019ll need a risk management system, quality management system, technical documentation, human oversight mechanisms, and monitoring processes. For limited-risk systems, focus on transparency requirements.",
+   "summary": "High-risk systems demand a risk management system, quality management, technical documentation, and monitoring, whereas limited-risk systems require transparency.",
+   "relevance": 0.95,
+   "round": 0
+  }
+ ],
+ "reports": [
+  {
+   "version": 1,
+   "title": "EU AI Act Compliance Overview for B2B SaaS Founders",
+   "markdown": "# EU AI Act Compliance Overview for B2B SaaS Founders\n\n## Executive summary\n\nThe EU AI Act (Regulation (EU) 2024/1689) regulates artificial intelligence systems based on risk tiers, impacting B2B SaaS companies incorporating third-party large language models into their products for customers in the European Union.\n\nWhile the regulation does not provide a general blanket exemption for startups based purely on company size, it introduces proportionality measures such as simplified technical documentation forms for micro and small enterprises, priority access to regulatory sandboxes, and proportional penalty calculations.\n\n## Introduction to the EU AI Act for B2B SaaS Founders\n\nThe European Union's regulatory framework for artificial intelligence focuses on core areas such as transparency, documentation, testing, and ongoing monitoring, which map directly onto standard SaaS product, engineering, and procurement practices [[1]](https://saas-review-hub.contentwave.net/article/eu-ai-act-enforcement-starts-oct-2026-urgent-steps-for-saas-vendors). Founders of B2B SaaS companies selling into the EU must evaluate how their platform's features align with these requirements [[1]](https://saas-review-hub.contentwave.net/article/eu-ai-act-enforcement-starts-oct-2026-urgent-steps-for-saas-vendors).\n\n## Determining Your AI System Risk Tier and LLM Classification\n\nThe EU AI Act classifies most large language models as General-Purpose AI (GPAI) rather than high-risk systems by default [[2]](https://tesseraai.cloud/en/blog/ai-act-compliance-llm-inference-2026).\n\nIf a SaaS application does not fit any Annex III sector and does not perform profiling, it is typically classified as limited-risk, encompassing internal chatbots, content generation tools, and retrieval-augmented systems built over internal documents [[3]](https://llmsecurityreview.com/posts/eu-ai-act-obligations-for-high-risk-llm-applications). Conversely, if deployers use an LLM for an Annex III high-risk task like employment screening or credit scoring, full deployer rules apply [[2]](https://tesseraai.cloud/en/blog/ai-act-compliance-llm-inference-2026).\n\n## Core Compliance Obligations for General-Purpose and Limited-Risk AI\n\nProviders of AI systems designed for direct interaction with natural persons must design and develop the system so that users are informed they are interacting with AI [[4]](https://blckalpaca.at/en/knowledge-base/ai-agents/eu-ai-act-for-ai-agents/article-50-eu-ai-act-an-overview-of-the-transparency-obligations). Furthermore, providers of AI systems that generate synthetic audio, image, video, or text content must mark the outputs in a machine-readable format as artificially generated or manipulated [[4]](https://blckalpaca.at/en/knowledge-base/ai-agents/eu-ai-act-for-ai-agents/article-50-eu-ai-act-an-overview-of-the-transparency-obligations).\n\nLimited-risk systems primarily require fulfilling these transparency mandates [[5]](https://www.concertocompliance.com/blog/eu-ai-act-what-saas-companies-need-to-know). In contrast, high-risk systems demand a risk management system, a quality management system, technical documentation, human oversight mechanisms, and monitoring processes [[5]](https://www.concertocompliance.com/blog/eu-ai-act-what-saas-companies-need-to-know).\n\n## SME Exemptions, Proportionality, and Enforcement Timelines\n\nThe AI Act does not contain a general exemption for small businesses based on company size [[6]](https://www.legalithm.com/en/blog/eu-ai-act-compliance-guide-startups-smes). However, micro and small enterprises are provided simplified technical documentation forms tailored to their needs, and SMEs receive priority access to national regulatory sandboxes [[7]](https://www.dilaig.com/en/blog/eu-ai-act-startups-smes-obligations-exemptions).\n\nFor SMEs and startups, financial penalties are calculated as the lower of a fixed euro amount or a revenue percentage [[6]](https://www.legalithm.com/en/blog/eu-ai-act-compliance-guide-startups-smes). Maximum sanctions for Article 5 prohibited practices reach up to 35 million euros or 7% of global turnover, while transparency breaches fall under Article 99(4) with penalties up to 15 million euros or 3% of global turnover [[8]](https://www.legiscope.com/blog/eu-ai-act-effective-dates-phases-2024-2027.html).\n\n## Actionable Roadmap for EU AI Act Readiness\n\nSaaS vendors must prepare to deliver documentation to enterprise buyers within short windows, with some vendors adding regulatory compliance bundles that include model cards, test reports, and audit support [[1]](https://saas-review-hub.contentwave.net/article/eu-ai-act-enforcement-starts-oct-2026-urgent-steps-for-saas-vendors).\n\n## Key uncertainties and conflicting evidence\n\n- The evidence notes state that most large language models are classified as general-purpose AI rather than high-risk by default, but the precise operational boundary where a standard SaaS tool crosses over into an Annex III high-risk deployment remains subject to interpretation depending on customer use cases [[2]](https://tesseraai.cloud/en/blog/ai-act-compliance-llm-inference-2026).\n\n## Sources\n\n1. [EU AI Act: How SaaS Vendors Should Prepare | SaaS Review Hub](https://saas-review-hub.contentwave.net/article/eu-ai-act-enforcement-starts-oct-2026-urgent-steps-for-saas-vendors) \u2013 saas-review-hub.contentwave.net\n2. [AI Act LLM Inference: Compliance & Deployment Guide](https://tesseraai.cloud/en/blog/ai-act-compliance-llm-inference-2026) \u2013 tesseraai.cloud\n3. [EU AI Act Obligations for High-Risk LLM Applications \u00b7 LLM Security Review](https://llmsecurityreview.com/posts/eu-ai-act-obligations-for-high-risk-llm-applications) \u2013 llmsecurityreview.com\n4. [Article 50 EU AI Act: An Overview of the Transparency Obligations](https://blckalpaca.at/en/knowledge-base/ai-agents/eu-ai-act-for-ai-agents/article-50-eu-ai-act-an-overview-of-the-transparency-obligations) \u2013 blckalpaca.at\n5. [EU AI Act Compliance for SaaS: Risk Tiers, Timeline, and What to Do Now | Concerto Compliance Blog](https://www.concertocompliance.com/blog/eu-ai-act-what-saas-companies-need-to-know) \u2013 concertocompliance.com\n6. [EU AI Act for Startups and SMEs: Compliance Guide](https://www.legalithm.com/en/blog/eu-ai-act-compliance-guide-startups-smes) \u2013 legalithm.com\n7. [EU AI Act for Startups and SMEs: Simplified Obligations and Exemptions- DILAIG](https://www.dilaig.com/en/blog/eu-ai-act-startups-smes-obligations-exemptions) \u2013 dilaig.com\n8. [EU AI Act Effective Dates: Compliance Phases 2024-2027](https://www.legiscope.com/blog/eu-ai-act-effective-dates-phases-2024-2027.html) \u2013 legiscope.com\n",
+   "body": [
+    {
+     "kind": "text",
+     "heading": "Executive summary",
+     "paragraphs": [
+      [
+       {
+        "text": "The EU AI Act (Regulation (EU) 2024/1689) regulates artificial intelligence systems based on risk tiers, impacting B2B SaaS companies incorporating third-party large language models into their products for customers in the European Union.",
+        "cites": [],
+        "claim_id": null
+       }
+      ],
+      [
+       {
+        "text": "While the regulation does not provide a general blanket exemption for startups based purely on company size, it introduces proportionality measures such as simplified technical documentation forms for micro and small enterprises, priority access to regulatory sandboxes, and proportional penalty calculations.",
+        "cites": [],
+        "claim_id": null
+       }
+      ]
+     ]
+    },
+    {
+     "kind": "text",
+     "heading": "Introduction to the EU AI Act for B2B SaaS Founders",
+     "paragraphs": [
+      [
+       {
+        "text": "The European Union's regulatory framework for artificial intelligence focuses on core areas such as transparency, documentation, testing, and ongoing monitoring, which map directly onto standard SaaS product, engineering, and procurement practices.",
+        "cites": [
+         1
+        ],
+        "claim_id": "c1"
+       },
+       {
+        "text": "Founders of B2B SaaS companies selling into the EU must evaluate how their platform's features align with these requirements.",
+        "cites": [
+         1
+        ],
+        "claim_id": "c2"
+       }
+      ]
+     ]
+    },
+    {
+     "kind": "text",
+     "heading": "Determining Your AI System Risk Tier and LLM Classification",
+     "paragraphs": [
+      [
+       {
+        "text": "The EU AI Act classifies most large language models as General-Purpose AI (GPAI) rather than high-risk systems by default.",
+        "cites": [
+         2
+        ],
+        "claim_id": "c3"
+       }
+      ],
+      [
+       {
+        "text": "If a SaaS application does not fit any Annex III sector and does not perform profiling, it is typically classified as limited-risk, encompassing internal chatbots, content generation tools, and retrieval-augmented systems built over internal documents.",
+        "cites": [
+         3
+        ],
+        "claim_id": "c4"
+       },
+       {
+        "text": "Conversely, if deployers use an LLM for an Annex III high-risk task like employment screening or credit scoring, full deployer rules apply.",
+        "cites": [
+         2
+        ],
+        "claim_id": "c5"
+       }
+      ]
+     ]
+    },
+    {
+     "kind": "text",
+     "heading": "Core Compliance Obligations for General-Purpose and Limited-Risk AI",
+     "paragraphs": [
+      [
+       {
+        "text": "Providers of AI systems designed for direct interaction with natural persons must design and develop the system so that users are informed they are interacting with AI.",
+        "cites": [
+         4
+        ],
+        "claim_id": "c6"
+       },
+       {
+        "text": "Furthermore, providers of AI systems that generate synthetic audio, image, video, or text content must mark the outputs in a machine-readable format as artificially generated or manipulated.",
+        "cites": [
+         4
+        ],
+        "claim_id": "c7"
+       }
+      ],
+      [
+       {
+        "text": "Limited-risk systems primarily require fulfilling these transparency mandates.",
+        "cites": [
+         5
+        ],
+        "claim_id": "c8"
+       },
+       {
+        "text": "In contrast, high-risk systems demand a risk management system, a quality management system, technical documentation, human oversight mechanisms, and monitoring processes.",
+        "cites": [
+         5
+        ],
+        "claim_id": "c9"
+       }
+      ]
+     ]
+    },
+    {
+     "kind": "text",
+     "heading": "SME Exemptions, Proportionality, and Enforcement Timelines",
+     "paragraphs": [
+      [
+       {
+        "text": "The AI Act does not contain a general exemption for small businesses based on company size.",
+        "cites": [
+         6
+        ],
+        "claim_id": "c10"
+       },
+       {
+        "text": "However, micro and small enterprises are provided simplified technical documentation forms tailored to their needs, and SMEs receive priority access to national regulatory sandboxes.",
+        "cites": [
+         7
+        ],
+        "claim_id": "c11"
+       }
+      ],
+      [
+       {
+        "text": "For SMEs and startups, financial penalties are calculated as the lower of a fixed euro amount or a revenue percentage.",
+        "cites": [
+         6
+        ],
+        "claim_id": "c12"
+       },
+       {
+        "text": "Maximum sanctions for Article 5 prohibited practices reach up to 35 million euros or 7% of global turnover, while transparency breaches fall under Article 99(4) with penalties up to 15 million euros or 3% of global turnover.",
+        "cites": [
+         8
+        ],
+        "claim_id": "c13"
+       }
+      ]
+     ]
+    },
+    {
+     "kind": "text",
+     "heading": "Actionable Roadmap for EU AI Act Readiness",
+     "paragraphs": [
+      [
+       {
+        "text": "SaaS vendors must prepare to deliver documentation to enterprise buyers within short windows, with some vendors adding regulatory compliance bundles that include model cards, test reports, and audit support.",
+        "cites": [
+         1
+        ],
+        "claim_id": "c14"
+       }
+      ]
+     ]
+    },
+    {
+     "kind": "list",
+     "heading": "Key uncertainties and conflicting evidence",
+     "paragraphs": [
+      [
+       {
+        "text": "The evidence notes state that most large language models are classified as general-purpose AI rather than high-risk by default, but the precise operational boundary where a standard SaaS tool crosses over into an Annex III high-risk deployment remains subject to interpretation depending on customer use cases.",
+        "cites": [
+         2
+        ],
+        "claim_id": "c15"
+       }
+      ]
+     ]
+    }
+   ],
+   "claims": [
+    {
+     "id": "c1",
+     "text": "The European Union's regulatory framework for artificial intelligence focuses on core areas such as transparency, documentation, testing, and ongoing monitoring, which map directly onto standard SaaS product, engineering, and procurement practices.",
+     "notes": [
+      501
+     ],
+     "reason": "The quote directly states these rules focus on transparency, documentation, testing, and monitoring, mapping onto those SaaS practices.",
+     "section": "Introduction to the EU AI Act for B2B SaaS Founders",
+     "sources": [
+      1
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c2",
+     "text": "Founders of B2B SaaS companies selling into the EU must evaluate how their platform's features align with these requirements.",
+     "notes": [
+      501
+     ],
+     "reason": "The provided quote does not mention founders of B2B SaaS companies or evaluating feature alignment.",
+     "section": "Introduction to the EU AI Act for B2B SaaS Founders",
+     "sources": [
+      1
+     ],
+     "support": "unsupported"
+    },
+    {
+     "id": "c3",
+     "text": "The EU AI Act classifies most large language models as General-Purpose AI (GPAI) rather than high-risk systems by default.",
+     "notes": [
+      101
+     ],
+     "reason": "The quote confirms that the EU AI Act classifies most large language models as General-Purpose AI, not high-risk by default.",
+     "section": "Determining Your AI System Risk Tier and LLM Classification",
+     "sources": [
+      2
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c4",
+     "text": "If a SaaS application does not fit any Annex III sector and does not perform profiling, it is typically classified as limited-risk, encompassing internal chatbots, content generation tools, and retrieval-augmented systems built over internal documents.",
+     "notes": [
+      103
+     ],
+     "reason": "The source text matches the claim regarding limited-risk applications and their specific examples.",
+     "section": "Determining Your AI System Risk Tier and LLM Classification",
+     "sources": [
+      3
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c5",
+     "text": "Conversely, if deployers use an LLM for an Annex III high-risk task like employment screening or credit scoring, full deployer rules apply.",
+     "notes": [
+      102
+     ],
+     "reason": "The quote confirms full deployer rules apply when using the LLM for Annex III high-risk tasks like employment screening or credit scoring.",
+     "section": "Determining Your AI System Risk Tier and LLM Classification",
+     "sources": [
+      2
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c6",
+     "text": "Providers of AI systems designed for direct interaction with natural persons must design and develop the system so that users are informed they are interacting with AI.",
+     "notes": [
+      202
+     ],
+     "reason": "The source quote supports the requirement that providers must ensure users are informed they are interacting with AI.",
+     "section": "Core Compliance Obligations for General-Purpose and Limited-Risk AI",
+     "sources": [
+      4
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c7",
+     "text": "Furthermore, providers of AI systems that generate synthetic audio, image, video, or text content must mark the outputs in a machine-readable format as artificially generated or manipulated.",
+     "notes": [
+      201
+     ],
+     "reason": "The source quote explicitly states that providers of synthetic content systems must mark outputs in a machine-readable format.",
+     "section": "Core Compliance Obligations for General-Purpose and Limited-Risk AI",
+     "sources": [
+      4
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c8",
+     "text": "Limited-risk systems primarily require fulfilling these transparency mandates.",
+     "notes": [
+      503
+     ],
+     "reason": "The quote states that for limited-risk systems, the focus is on transparency requirements.",
+     "section": "Core Compliance Obligations for General-Purpose and Limited-Risk AI",
+     "sources": [
+      5
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c9",
+     "text": "In contrast, high-risk systems demand a risk management system, a quality management system, technical documentation, human oversight mechanisms, and monitoring processes.",
+     "notes": [
+      503
+     ],
+     "reason": "The source text lists these exact requirements for high-risk systems.",
+     "section": "Core Compliance Obligations for General-Purpose and Limited-Risk AI",
+     "sources": [
+      5
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c10",
+     "text": "The AI Act does not contain a general exemption for small businesses based on company size.",
+     "notes": [
+      301
+     ],
+     "reason": "The quote states that the AI Act does not contain a general exemption for small businesses.",
+     "section": "SME Exemptions, Proportionality, and Enforcement Timelines",
+     "sources": [
+      6
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c11",
+     "text": "However, micro and small enterprises are provided simplified technical documentation forms tailored to their needs, and SMEs receive priority access to national regulatory sandboxes.",
+     "notes": [
+      303,
+      304
+     ],
+     "reason": "The sources confirm simplified documentation forms for micro/small enterprises and priority access to national sandboxes for SMEs.",
+     "section": "SME Exemptions, Proportionality, and Enforcement Timelines",
+     "sources": [
+      7
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c12",
+     "text": "For SMEs and startups, financial penalties are calculated as the lower of a fixed euro amount or a revenue percentage.",
+     "notes": [
+      302
+     ],
+     "reason": "The quote states that for SMEs, including startups, fines are calculated as the lower of the fixed euro amount or the revenue percentage.",
+     "section": "SME Exemptions, Proportionality, and Enforcement Timelines",
+     "sources": [
+      6
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c13",
+     "text": "Maximum sanctions for Article 5 prohibited practices reach up to 35 million euros or 7% of global turnover, while transparency breaches fall under Article 99(4) with penalties up to 15 million euros or 3% of global turnover.",
+     "notes": [
+      402,
+      403
+     ],
+     "reason": "The sources verify the \u20ac35M/7% figure for Article 5 violations and \u20ac15M/3% for transparency breaches.",
+     "section": "SME Exemptions, Proportionality, and Enforcement Timelines",
+     "sources": [
+      8
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c14",
+     "text": "SaaS vendors must prepare to deliver documentation to enterprise buyers within short windows, with some vendors adding regulatory compliance bundles that include model cards, test reports, and audit support.",
+     "notes": [
+      502
+     ],
+     "reason": "The quote matches the claims about short windows for documentation and compliance bundles including model cards, test reports, and audit support.",
+     "section": "Actionable Roadmap for EU AI Act Readiness",
+     "sources": [
+      1
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c15",
+     "text": "The evidence notes state that most large language models are classified as general-purpose AI rather than high-risk by default, but the precise operational boundary where a standard SaaS tool crosses over into an Annex III high-risk deployment remains subject to interpretation depending on customer use cases.",
+     "notes": [
+      101,
+      102
+     ],
+     "reason": "The sources state LLMs are GPAI by default and high-risk rules apply to Annex III tasks, but do not explicitly state the boundary remains subject to interpretation depending on customer use cases.",
+     "section": "Key uncertainties and conflicting evidence",
+     "sources": [
+      2
+     ],
+     "support": "partial"
+    }
+   ],
+   "citations": {
+    "c1": [
+     501
+    ],
+    "c2": [
+     501
+    ],
+    "c3": [
+     101
+    ],
+    "c4": [
+     103
+    ],
+    "c5": [
+     102
+    ],
+    "c6": [
+     202
+    ],
+    "c7": [
+     201
+    ],
+    "c8": [
+     503
+    ],
+    "c9": [
+     503
+    ],
+    "c10": [
+     301
+    ],
+    "c11": [
+     303,
+     304
+    ],
+    "c12": [
+     302
+    ],
+    "c13": [
+     402,
+     403
+    ],
+    "c14": [
+     502
+    ],
+    "c15": [
+     101,
+     102
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://saas-review-hub.contentwave.net/article/eu-ai-act-enforcement-starts-oct-2026-urgent-steps-for-saas-vendors",
+     "notes": [
+      501,
+      502
+     ],
+     "title": "EU AI Act: How SaaS Vendors Should Prepare | SaaS Review Hub",
+     "domain": "saas-review-hub.contentwave.net",
+     "number": 1,
+     "source_id": 44,
+     "published_at": null
+    },
+    {
+     "url": "https://tesseraai.cloud/en/blog/ai-act-compliance-llm-inference-2026",
+     "notes": [
+      101,
+      102
+     ],
+     "title": "AI Act LLM Inference: Compliance & Deployment Guide",
+     "domain": "tesseraai.cloud",
+     "number": 2,
+     "source_id": 30,
+     "published_at": null
+    },
+    {
+     "url": "https://llmsecurityreview.com/posts/eu-ai-act-obligations-for-high-risk-llm-applications",
+     "notes": [
+      103
+     ],
+     "title": "EU AI Act Obligations for High-Risk LLM Applications \u00b7 LLM Security Review",
+     "domain": "llmsecurityreview.com",
+     "number": 3,
+     "source_id": 34,
+     "published_at": null
+    },
+    {
+     "url": "https://blckalpaca.at/en/knowledge-base/ai-agents/eu-ai-act-for-ai-agents/article-50-eu-ai-act-an-overview-of-the-transparency-obligations",
+     "notes": [
+      201,
+      202
+     ],
+     "title": "Article 50 EU AI Act: An Overview of the Transparency Obligations",
+     "domain": "blckalpaca.at",
+     "number": 4,
+     "source_id": 37,
+     "published_at": null
+    },
+    {
+     "url": "https://www.concertocompliance.com/blog/eu-ai-act-what-saas-companies-need-to-know",
+     "notes": [
+      503
+     ],
+     "title": "EU AI Act Compliance for SaaS: Risk Tiers, Timeline, and What to Do Now | Concerto Compliance Blog",
+     "domain": "concertocompliance.com",
+     "number": 5,
+     "source_id": 47,
+     "published_at": null
+    },
+    {
+     "url": "https://www.legalithm.com/en/blog/eu-ai-act-compliance-guide-startups-smes",
+     "notes": [
+      301,
+      302
+     ],
+     "title": "EU AI Act for Startups and SMEs: Compliance Guide",
+     "domain": "legalithm.com",
+     "number": 6,
+     "source_id": 25,
+     "published_at": null
+    },
+    {
+     "url": "https://www.dilaig.com/en/blog/eu-ai-act-startups-smes-obligations-exemptions",
+     "notes": [
+      303,
+      304
+     ],
+     "title": "EU AI Act for Startups and SMEs: Simplified Obligations and Exemptions- DILAIG",
+     "domain": "dilaig.com",
+     "number": 7,
+     "source_id": 27,
+     "published_at": null
+    },
+    {
+     "url": "https://www.legiscope.com/blog/eu-ai-act-effective-dates-phases-2024-2027.html",
+     "notes": [
+      402,
+      403
+     ],
+     "title": "EU AI Act Effective Dates: Compliance Phases 2024-2027",
+     "domain": "legiscope.com",
+     "number": 8,
+     "source_id": 40,
+     "published_at": null
+    }
+   ],
+   "review": {
+    "loop": 1,
+    "route": "writer",
+    "claims": 15,
+    "issues": [
+     {
+      "reason": "The provided quote does not mention founders of B2B SaaS companies or evaluating feature alignment.",
+      "support": "unsupported",
+      "claim_id": "c2"
+     },
+     {
+      "reason": "The sources state LLMs are GPAI by default and high-risk rules apply to Annex III tasks, but do not explicitly state the boundary remains subject to interpretation depending on customer use cases.",
+      "support": "partial",
+      "claim_id": "c15"
+     }
+    ],
+    "domains": [
+     "blckalpaca.at",
+     "concertocompliance.com",
+     "dilaig.com",
+     "legalithm.com",
+     "legiscope.com",
+     "llmsecurityreview.com",
+     "saas-review-hub.contentwave.net",
+     "tesseraai.cloud"
+    ],
+    "partial": 1,
+    "summary": "13 of 15 claims supported, 1 partially, 1 unsupported. Coverage 5/5 sub-questions; 8 distinct domains (target 4). Sent back to the writer to fix claims.",
+    "targets": [],
+    "version": 1,
+    "coverage": {
+     "total": 5,
+     "covered": 5,
+     "uncovered": []
+    },
+    "max_loops": 2,
+    "supported": 13,
+    "min_domains": 4,
+    "unsupported": 1,
+    "distinct_domains": 8
+   },
+   "is_partial": false,
+   "partial_reason": null,
+   "status": "superseded",
+   "trigger": "initial",
+   "human_comment": null,
+   "override_reason": null,
+   "tags": [
+    "EU AI Act",
+    "compliance",
+    "gemini-3.5-flash-lite"
+   ],
+   "created_at": "2026-12-09T18:21:51.474094+00:00",
+   "approved_at": null
+  },
+  {
+   "version": 2,
+   "title": "EU AI Act Compliance Overview for B2B SaaS Founders",
+   "markdown": "# EU AI Act Compliance Overview for B2B SaaS Founders\n\n## Executive summary\n\nThe EU AI Act classifies most large language models as general-purpose AI rather than high-risk systems by default [[1]](https://tesseraai.cloud/en/blog/ai-act-compliance-llm-inference-2026). However, full high-risk deployer rules apply if an LLM is used for Annex III tasks such as credit scoring or employment screening [[1]](https://tesseraai.cloud/en/blog/ai-act-compliance-llm-inference-2026).\n\nSmall businesses do not receive a blanket exemption from the regulation based on company size [[2]](https://www.legalithm.com/en/blog/eu-ai-act-compliance-guide-startups-smes). Nonetheless, SMEs benefit from proportional fines, simplified technical documentation forms, and priority access to regulatory sandboxes [[2]](https://www.legalithm.com/en/blog/eu-ai-act-compliance-guide-startups-smes)[[3]](https://www.dilaig.com/en/blog/eu-ai-act-startups-smes-obligations-exemptions).\n\n## Introduction to the EU AI Act for B2B SaaS Founders\n\nThe European Union's regulations on foundation models and high-risk systems focus on transparency, documentation, testing, and ongoing monitoring [[4]](https://saas-review-hub.contentwave.net/article/eu-ai-act-enforcement-starts-oct-2026-urgent-steps-for-saas-vendors). These compliance areas map directly onto core SaaS product, engineering, and procurement practices [[4]](https://saas-review-hub.contentwave.net/article/eu-ai-act-enforcement-starts-oct-2026-urgent-steps-for-saas-vendors). Furthermore, vendors may face short windows to deliver documentation to enterprise buyers through regulatory compliance bundles that include model cards, test reports, and audit support [[4]](https://saas-review-hub.contentwave.net/article/eu-ai-act-enforcement-starts-oct-2026-urgent-steps-for-saas-vendors).\n\n## Determining Your AI System Risk Tier and LLM Classification\n\nThe EU AI Act classifies most large language models as general-purpose AI rather than high-risk systems by default [[1]](https://tesseraai.cloud/en/blog/ai-act-compliance-llm-inference-2026). If deployers use the LLM for an Annex III high-risk task like credit scoring or employment screening, full deployer rules apply [[1]](https://tesseraai.cloud/en/blog/ai-act-compliance-llm-inference-2026). When an LLM application does not fit any Annex III sector and does not perform profiling, it is typically classified as limited-risk, such as internal chatbots, content generation tools, or retrieval-augmented systems built over internal documents [[5]](https://llmsecurityreview.com/posts/eu-ai-act-obligations-for-high-risk-llm-applications).\n\n## Core Compliance Obligations for General-Purpose and Limited-Risk AI\n\nProviders of AI systems designed for direct interaction with natural persons must design and develop the system so that the persons concerned are informed that they are interacting with an AI [[6]](https://blckalpaca.at/en/knowledge-base/ai-agents/eu-ai-act-for-ai-agents/article-50-eu-ai-act-an-overview-of-the-transparency-obligations). Additionally, providers of AI systems that generate synthetic audio, image, video, or text content must mark the outputs in a machine-readable format as artificially generated or manipulated [[6]](https://blckalpaca.at/en/knowledge-base/ai-agents/eu-ai-act-for-ai-agents/article-50-eu-ai-act-an-overview-of-the-transparency-obligations). High-risk systems demand a risk management system, quality management system, technical documentation, human oversight mechanisms, and monitoring processes, whereas limited-risk systems focus on transparency requirements [[7]](https://www.concertocompliance.com/blog/eu-ai-act-what-saas-companies-need-to-know).\n\n## SME Exemptions, Proportionality, and Enforcement Timelines\n\nThe AI Act does not contain a general exemption for small businesses [[2]](https://www.legalithm.com/en/blog/eu-ai-act-compliance-guide-startups-smes). For SMEs, including startups, fines are calculated as the lower of a fixed euro amount or the revenue percentage [[2]](https://www.legalithm.com/en/blog/eu-ai-act-compliance-guide-startups-smes). Maximum fines can reach up to 35 million euros or 7% of global turnover for prohibited practices under Article 5 [[8]](https://www.legiscope.com/blog/eu-ai-act-effective-dates-phases-2024-2027.html). Transparency breaches fall under Article 99(4) with penalties up to 15 million euros or 3% of global turnover [[8]](https://www.legiscope.com/blog/eu-ai-act-effective-dates-phases-2024-2027.html). To assist smaller entities, the Commission is required to develop simplified technical documentation forms tailored to micro and small enterprise needs, and SMEs receive priority access to national sandboxes [[3]](https://www.dilaig.com/en/blog/eu-ai-act-startups-smes-obligations-exemptions).\n\n## Actionable Roadmap for EU AI Act Readiness\n\nSaaS companies must align their engineering and product processes with the specific requirements dictated by their system risk tier [[4]](https://saas-review-hub.contentwave.net/article/eu-ai-act-enforcement-starts-oct-2026-urgent-steps-for-saas-vendors)[[7]](https://www.concertocompliance.com/blog/eu-ai-act-what-saas-companies-need-to-know). Teams running limited-risk applications should prioritize transparency measures and user notification features [[6]](https://blckalpaca.at/en/knowledge-base/ai-agents/eu-ai-act-for-ai-agents/article-50-eu-ai-act-an-overview-of-the-transparency-obligations)[[7]](https://www.concertocompliance.com/blog/eu-ai-act-what-saas-companies-need-to-know). For higher-risk deployments, organizations need to establish formal quality management, risk management, and continuous monitoring frameworks [[4]](https://saas-review-hub.contentwave.net/article/eu-ai-act-enforcement-starts-oct-2026-urgent-steps-for-saas-vendors)[[7]](https://www.concertocompliance.com/blog/eu-ai-act-what-saas-companies-need-to-know).\n\n## Key uncertainties and conflicting evidence\n\n- The exact operational boundary separating standard limited-risk SaaS tools from Annex III high-risk deployments depends heavily on specific customer use cases, which may introduce ambiguity for multi-purpose B2B products [[1]](https://tesseraai.cloud/en/blog/ai-act-compliance-llm-inference-2026)[[5]](https://llmsecurityreview.com/posts/eu-ai-act-obligations-for-high-risk-llm-applications).\n\n## Sources\n\n1. [AI Act LLM Inference: Compliance & Deployment Guide](https://tesseraai.cloud/en/blog/ai-act-compliance-llm-inference-2026) \u2013 tesseraai.cloud\n2. [EU AI Act for Startups and SMEs: Compliance Guide](https://www.legalithm.com/en/blog/eu-ai-act-compliance-guide-startups-smes) \u2013 legalithm.com\n3. [EU AI Act for Startups and SMEs: Simplified Obligations and Exemptions- DILAIG](https://www.dilaig.com/en/blog/eu-ai-act-startups-smes-obligations-exemptions) \u2013 dilaig.com\n4. [EU AI Act: How SaaS Vendors Should Prepare | SaaS Review Hub](https://saas-review-hub.contentwave.net/article/eu-ai-act-enforcement-starts-oct-2026-urgent-steps-for-saas-vendors) \u2013 saas-review-hub.contentwave.net\n5. [EU AI Act Obligations for High-Risk LLM Applications \u00b7 LLM Security Review](https://llmsecurityreview.com/posts/eu-ai-act-obligations-for-high-risk-llm-applications) \u2013 llmsecurityreview.com\n6. [Article 50 EU AI Act: An Overview of the Transparency Obligations](https://blckalpaca.at/en/knowledge-base/ai-agents/eu-ai-act-for-ai-agents/article-50-eu-ai-act-an-overview-of-the-transparency-obligations) \u2013 blckalpaca.at\n7. [EU AI Act Compliance for SaaS: Risk Tiers, Timeline, and What to Do Now | Concerto Compliance Blog](https://www.concertocompliance.com/blog/eu-ai-act-what-saas-companies-need-to-know) \u2013 concertocompliance.com\n8. [EU AI Act Effective Dates: Compliance Phases 2024-2027](https://www.legiscope.com/blog/eu-ai-act-effective-dates-phases-2024-2027.html) \u2013 legiscope.com\n",
+   "body": [
+    {
+     "kind": "text",
+     "heading": "Executive summary",
+     "paragraphs": [
+      [
+       {
+        "text": "The EU AI Act classifies most large language models as general-purpose AI rather than high-risk systems by default.",
+        "cites": [
+         1
+        ],
+        "claim_id": "c1"
+       },
+       {
+        "text": "However, full high-risk deployer rules apply if an LLM is used for Annex III tasks such as credit scoring or employment screening.",
+        "cites": [
+         1
+        ],
+        "claim_id": "c2"
+       }
+      ],
+      [
+       {
+        "text": "Small businesses do not receive a blanket exemption from the regulation based on company size.",
+        "cites": [
+         2
+        ],
+        "claim_id": "c3"
+       },
+       {
+        "text": "Nonetheless, SMEs benefit from proportional fines, simplified technical documentation forms, and priority access to regulatory sandboxes.",
+        "cites": [
+         2,
+         3
+        ],
+        "claim_id": "c4"
+       }
+      ]
+     ]
+    },
+    {
+     "kind": "text",
+     "heading": "Introduction to the EU AI Act for B2B SaaS Founders",
+     "paragraphs": [
+      [
+       {
+        "text": "The European Union's regulations on foundation models and high-risk systems focus on transparency, documentation, testing, and ongoing monitoring.",
+        "cites": [
+         4
+        ],
+        "claim_id": "c5"
+       },
+       {
+        "text": "These compliance areas map directly onto core SaaS product, engineering, and procurement practices.",
+        "cites": [
+         4
+        ],
+        "claim_id": "c6"
+       },
+       {
+        "text": "Furthermore, vendors may face short windows to deliver documentation to enterprise buyers through regulatory compliance bundles that include model cards, test reports, and audit support.",
+        "cites": [
+         4
+        ],
+        "claim_id": "c7"
+       }
+      ]
+     ]
+    },
+    {
+     "kind": "text",
+     "heading": "Determining Your AI System Risk Tier and LLM Classification",
+     "paragraphs": [
+      [
+       {
+        "text": "The EU AI Act classifies most large language models as general-purpose AI rather than high-risk systems by default.",
+        "cites": [
+         1
+        ],
+        "claim_id": "c8"
+       },
+       {
+        "text": "If deployers use the LLM for an Annex III high-risk task like credit scoring or employment screening, full deployer rules apply.",
+        "cites": [
+         1
+        ],
+        "claim_id": "c9"
+       },
+       {
+        "text": "When an LLM application does not fit any Annex III sector and does not perform profiling, it is typically classified as limited-risk, such as internal chatbots, content generation tools, or retrieval-augmented systems built over internal documents.",
+        "cites": [
+         5
+        ],
+        "claim_id": "c10"
+       }
+      ]
+     ]
+    },
+    {
+     "kind": "text",
+     "heading": "Core Compliance Obligations for General-Purpose and Limited-Risk AI",
+     "paragraphs": [
+      [
+       {
+        "text": "Providers of AI systems designed for direct interaction with natural persons must design and develop the system so that the persons concerned are informed that they are interacting with an AI.",
+        "cites": [
+         6
+        ],
+        "claim_id": "c11"
+       },
+       {
+        "text": "Additionally, providers of AI systems that generate synthetic audio, image, video, or text content must mark the outputs in a machine-readable format as artificially generated or manipulated.",
+        "cites": [
+         6
+        ],
+        "claim_id": "c12"
+       },
+       {
+        "text": "High-risk systems demand a risk management system, quality management system, technical documentation, human oversight mechanisms, and monitoring processes, whereas limited-risk systems focus on transparency requirements.",
+        "cites": [
+         7
+        ],
+        "claim_id": "c13"
+       }
+      ]
+     ]
+    },
+    {
+     "kind": "text",
+     "heading": "SME Exemptions, Proportionality, and Enforcement Timelines",
+     "paragraphs": [
+      [
+       {
+        "text": "The AI Act does not contain a general exemption for small businesses.",
+        "cites": [
+         2
+        ],
+        "claim_id": "c14"
+       },
+       {
+        "text": "For SMEs, including startups, fines are calculated as the lower of a fixed euro amount or the revenue percentage.",
+        "cites": [
+         2
+        ],
+        "claim_id": "c15"
+       },
+       {
+        "text": "Maximum fines can reach up to 35 million euros or 7% of global turnover for prohibited practices under Article 5.",
+        "cites": [
+         8
+        ],
+        "claim_id": "c16"
+       },
+       {
+        "text": "Transparency breaches fall under Article 99(4) with penalties up to 15 million euros or 3% of global turnover.",
+        "cites": [
+         8
+        ],
+        "claim_id": "c17"
+       },
+       {
+        "text": "To assist smaller entities, the Commission is required to develop simplified technical documentation forms tailored to micro and small enterprise needs, and SMEs receive priority access to national sandboxes.",
+        "cites": [
+         3
+        ],
+        "claim_id": "c18"
+       }
+      ]
+     ]
+    },
+    {
+     "kind": "text",
+     "heading": "Actionable Roadmap for EU AI Act Readiness",
+     "paragraphs": [
+      [
+       {
+        "text": "SaaS companies must align their engineering and product processes with the specific requirements dictated by their system risk tier.",
+        "cites": [
+         4,
+         7
+        ],
+        "claim_id": "c19"
+       },
+       {
+        "text": "Teams running limited-risk applications should prioritize transparency measures and user notification features.",
+        "cites": [
+         6,
+         7
+        ],
+        "claim_id": "c20"
+       },
+       {
+        "text": "For higher-risk deployments, organizations need to establish formal quality management, risk management, and continuous monitoring frameworks.",
+        "cites": [
+         4,
+         7
+        ],
+        "claim_id": "c21"
+       }
+      ]
+     ]
+    },
+    {
+     "kind": "list",
+     "heading": "Key uncertainties and conflicting evidence",
+     "paragraphs": [
+      [
+       {
+        "text": "The exact operational boundary separating standard limited-risk SaaS tools from Annex III high-risk deployments depends heavily on specific customer use cases, which may introduce ambiguity for multi-purpose B2B products.",
+        "cites": [
+         1,
+         5
+        ],
+        "claim_id": "c22"
+       }
+      ]
+     ]
+    }
+   ],
+   "claims": [
+    {
+     "id": "c1",
+     "text": "The EU AI Act classifies most large language models as general-purpose AI rather than high-risk systems by default.",
+     "notes": [
+      101
+     ],
+     "reason": "The quote explicitly states that most large language models are classified as GPAI rather than high-risk systems by default.",
+     "section": "Executive summary",
+     "sources": [
+      1
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c2",
+     "text": "However, full high-risk deployer rules apply if an LLM is used for Annex III tasks such as credit scoring or employment screening.",
+     "notes": [
+      102
+     ],
+     "reason": "The quote confirms that full deployer rules apply when using the LLM for Annex III high-risk tasks like employment screening or credit scoring.",
+     "section": "Executive summary",
+     "sources": [
+      1
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c3",
+     "text": "Small businesses do not receive a blanket exemption from the regulation based on company size.",
+     "notes": [
+      301
+     ],
+     "reason": "The quote verifies that the AI Act does not contain a general exemption for small businesses.",
+     "section": "Executive summary",
+     "sources": [
+      2
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c4",
+     "text": "Nonetheless, SMEs benefit from proportional fines, simplified technical documentation forms, and priority access to regulatory sandboxes.",
+     "notes": [
+      302,
+      303,
+      304
+     ],
+     "reason": "The quotes confirm proportional fines, simplified technical documentation, and priority access to sandboxes for SMEs.",
+     "section": "Executive summary",
+     "sources": [
+      2,
+      3
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c5",
+     "text": "The European Union's regulations on foundation models and high-risk systems focus on transparency, documentation, testing, and ongoing monitoring.",
+     "notes": [
+      501
+     ],
+     "reason": "The quote states that EU rules focus on transparency, documentation, testing, and ongoing monitoring.",
+     "section": "Introduction to the EU AI Act for B2B SaaS Founders",
+     "sources": [
+      4
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c6",
+     "text": "These compliance areas map directly onto core SaaS product, engineering, and procurement practices.",
+     "notes": [
+      501
+     ],
+     "reason": "The quote indicates that these areas map directly onto core SaaS product, engineering, and procurement practices.",
+     "section": "Introduction to the EU AI Act for B2B SaaS Founders",
+     "sources": [
+      4
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c7",
+     "text": "Furthermore, vendors may face short windows to deliver documentation to enterprise buyers through regulatory compliance bundles that include model cards, test reports, and audit support.",
+     "notes": [
+      502
+     ],
+     "reason": "The quote supports that vendors face short windows and may add regulatory compliance bundles with model cards, test reports, and audit support.",
+     "section": "Introduction to the EU AI Act for B2B SaaS Founders",
+     "sources": [
+      4
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c8",
+     "text": "The EU AI Act classifies most large language models as general-purpose AI rather than high-risk systems by default.",
+     "notes": [
+      101
+     ],
+     "reason": "The quote states that the act classifies most large language models as GPAI rather than high-risk systems by default.",
+     "section": "Determining Your AI System Risk Tier and LLM Classification",
+     "sources": [
+      1
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c9",
+     "text": "If deployers use the LLM for an Annex III high-risk task like credit scoring or employment screening, full deployer rules apply.",
+     "notes": [
+      102
+     ],
+     "reason": "The quote confirms that full deployer rules apply for Annex III high-risk tasks like credit scoring or employment screening.",
+     "section": "Determining Your AI System Risk Tier and LLM Classification",
+     "sources": [
+      1
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c10",
+     "text": "When an LLM application does not fit any Annex III sector and does not perform profiling, it is typically classified as limited-risk, such as internal chatbots, content generation tools, or retrieval-augmented systems built over internal documents.",
+     "notes": [
+      103
+     ],
+     "reason": "The quote details that non-Annex III, non-profiling applications are limited-risk, including internal chatbots, content generation tools, and RAG systems.",
+     "section": "Determining Your AI System Risk Tier and LLM Classification",
+     "sources": [
+      5
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c11",
+     "text": "Providers of AI systems designed for direct interaction with natural persons must design and develop the system so that the persons concerned are informed that they are interacting with an AI.",
+     "notes": [
+      202
+     ],
+     "reason": "The quote states that providers must design systems to inform users they are interacting with an AI.",
+     "section": "Core Compliance Obligations for General-Purpose and Limited-Risk AI",
+     "sources": [
+      6
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c12",
+     "text": "Additionally, providers of AI systems that generate synthetic audio, image, video, or text content must mark the outputs in a machine-readable format as artificially generated or manipulated.",
+     "notes": [
+      201
+     ],
+     "reason": "The quote confirms providers must mark synthetic audio, image, video, or text content outputs in a machine-readable format.",
+     "section": "Core Compliance Obligations for General-Purpose and Limited-Risk AI",
+     "sources": [
+      6
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c13",
+     "text": "High-risk systems demand a risk management system, quality management system, technical documentation, human oversight mechanisms, and monitoring processes, whereas limited-risk systems focus on transparency requirements.",
+     "notes": [
+      503
+     ],
+     "reason": "The quote explicitly outlines the required risk/quality management systems and limited-risk focus on transparency.",
+     "section": "Core Compliance Obligations for General-Purpose and Limited-Risk AI",
+     "sources": [
+      7
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c14",
+     "text": "The AI Act does not contain a general exemption for small businesses.",
+     "notes": [
+      301
+     ],
+     "reason": "The quote states that the AI Act lacks a general exemption for small businesses.",
+     "section": "SME Exemptions, Proportionality, and Enforcement Timelines",
+     "sources": [
+      2
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c15",
+     "text": "For SMEs, including startups, fines are calculated as the lower of a fixed euro amount or the revenue percentage.",
+     "notes": [
+      302
+     ],
+     "reason": "The quote verifies the calculation method of fines for SMEs and startups.",
+     "section": "SME Exemptions, Proportionality, and Enforcement Timelines",
+     "sources": [
+      2
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c16",
+     "text": "Maximum fines can reach up to 35 million euros or 7% of global turnover for prohibited practices under Article 5.",
+     "notes": [
+      401,
+      402
+     ],
+     "reason": "The quotes support maximum fines reaching 35 million euros or 7% of global turnover for prohibited practices.",
+     "section": "SME Exemptions, Proportionality, and Enforcement Timelines",
+     "sources": [
+      8
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c17",
+     "text": "Transparency breaches fall under Article 99(4) with penalties up to 15 million euros or 3% of global turnover.",
+     "notes": [
+      403
+     ],
+     "reason": "The quote confirms Article 99(4) penalties up to 15 million euros or 3% of global turnover.",
+     "section": "SME Exemptions, Proportionality, and Enforcement Timelines",
+     "sources": [
+      8
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c18",
+     "text": "To assist smaller entities, the Commission is required to develop simplified technical documentation forms tailored to micro and small enterprise needs, and SMEs receive priority access to national sandboxes.",
+     "notes": [
+      303,
+      304
+     ],
+     "reason": "The quotes show requirements for simplified documentation for micro/small enterprises and priority sandbox access for SMEs.",
+     "section": "SME Exemptions, Proportionality, and Enforcement Timelines",
+     "sources": [
+      3
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c19",
+     "text": "SaaS companies must align their engineering and product processes with the specific requirements dictated by their system risk tier.",
+     "notes": [
+      501,
+      503
+     ],
+     "reason": "The combined sources support aligning engineering and product processes with system risk tiers and EU regulatory focus areas.",
+     "section": "Actionable Roadmap for EU AI Act Readiness",
+     "sources": [
+      4,
+      7
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c20",
+     "text": "Teams running limited-risk applications should prioritize transparency measures and user notification features.",
+     "notes": [
+      202,
+      503
+     ],
+     "reason": "The sources confirm transparency requirements and user notifications for direct interaction / limited-risk systems.",
+     "section": "Actionable Roadmap for EU AI Act Readiness",
+     "sources": [
+      6,
+      7
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c21",
+     "text": "For higher-risk deployments, organizations need to establish formal quality management, risk management, and continuous monitoring frameworks.",
+     "notes": [
+      501,
+      503
+     ],
+     "reason": "The sources detail quality management, risk management, and monitoring frameworks for high-risk deployments.",
+     "section": "Actionable Roadmap for EU AI Act Readiness",
+     "sources": [
+      4,
+      7
+     ],
+     "support": "supported"
+    },
+    {
+     "id": "c22",
+     "text": "The exact operational boundary separating standard limited-risk SaaS tools from Annex III high-risk deployments depends heavily on specific customer use cases, which may introduce ambiguity for multi-purpose B2B products.",
+     "notes": [
+      102,
+      103
+     ],
+     "reason": "The sources state the distinct rules for Annex III vs limited-risk applications depending on use case, but do not explicitly mention ambiguity for multi-purpose B2B products.",
+     "section": "Key uncertainties and conflicting evidence",
+     "sources": [
+      1,
+      5
+     ],
+     "support": "partial"
+    }
+   ],
+   "citations": {
+    "c1": [
+     101
+    ],
+    "c2": [
+     102
+    ],
+    "c3": [
+     301
+    ],
+    "c4": [
+     302,
+     303,
+     304
+    ],
+    "c5": [
+     501
+    ],
+    "c6": [
+     501
+    ],
+    "c7": [
+     502
+    ],
+    "c8": [
+     101
+    ],
+    "c9": [
+     102
+    ],
+    "c10": [
+     103
+    ],
+    "c11": [
+     202
+    ],
+    "c12": [
+     201
+    ],
+    "c13": [
+     503
+    ],
+    "c14": [
+     301
+    ],
+    "c15": [
+     302
+    ],
+    "c16": [
+     401,
+     402
+    ],
+    "c17": [
+     403
+    ],
+    "c18": [
+     303,
+     304
+    ],
+    "c19": [
+     501,
+     503
+    ],
+    "c20": [
+     202,
+     503
+    ],
+    "c21": [
+     501,
+     503
+    ],
+    "c22": [
+     102,
+     103
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://tesseraai.cloud/en/blog/ai-act-compliance-llm-inference-2026",
+     "notes": [
+      101,
+      102
+     ],
+     "title": "AI Act LLM Inference: Compliance & Deployment Guide",
+     "domain": "tesseraai.cloud",
+     "number": 1,
+     "source_id": 30,
+     "published_at": null
+    },
+    {
+     "url": "https://www.legalithm.com/en/blog/eu-ai-act-compliance-guide-startups-smes",
+     "notes": [
+      301,
+      302
+     ],
+     "title": "EU AI Act for Startups and SMEs: Compliance Guide",
+     "domain": "legalithm.com",
+     "number": 2,
+     "source_id": 25,
+     "published_at": null
+    },
+    {
+     "url": "https://www.dilaig.com/en/blog/eu-ai-act-startups-smes-obligations-exemptions",
+     "notes": [
+      303,
+      304
+     ],
+     "title": "EU AI Act for Startups and SMEs: Simplified Obligations and Exemptions- DILAIG",
+     "domain": "dilaig.com",
+     "number": 3,
+     "source_id": 27,
+     "published_at": null
+    },
+    {
+     "url": "https://saas-review-hub.contentwave.net/article/eu-ai-act-enforcement-starts-oct-2026-urgent-steps-for-saas-vendors",
+     "notes": [
+      501,
+      502
+     ],
+     "title": "EU AI Act: How SaaS Vendors Should Prepare | SaaS Review Hub",
+     "domain": "saas-review-hub.contentwave.net",
+     "number": 4,
+     "source_id": 44,
+     "published_at": null
+    },
+    {
+     "url": "https://llmsecurityreview.com/posts/eu-ai-act-obligations-for-high-risk-llm-applications",
+     "notes": [
+      103
+     ],
+     "title": "EU AI Act Obligations for High-Risk LLM Applications \u00b7 LLM Security Review",
+     "domain": "llmsecurityreview.com",
+     "number": 5,
+     "source_id": 34,
+     "published_at": null
+    },
+    {
+     "url": "https://blckalpaca.at/en/knowledge-base/ai-agents/eu-ai-act-for-ai-agents/article-50-eu-ai-act-an-overview-of-the-transparency-obligations",
+     "notes": [
+      201,
+      202
+     ],
+     "title": "Article 50 EU AI Act: An Overview of the Transparency Obligations",
+     "domain": "blckalpaca.at",
+     "number": 6,
+     "source_id": 37,
+     "published_at": null
+    },
+    {
+     "url": "https://www.concertocompliance.com/blog/eu-ai-act-what-saas-companies-need-to-know",
+     "notes": [
+      503
+     ],
+     "title": "EU AI Act Compliance for SaaS: Risk Tiers, Timeline, and What to Do Now | Concerto Compliance Blog",
+     "domain": "concertocompliance.com",
+     "number": 7,
+     "source_id": 47,
+     "published_at": null
+    },
+    {
+     "url": "https://www.legiscope.com/blog/eu-ai-act-effective-dates-phases-2024-2027.html",
+     "notes": [
+      401,
+      402,
+      403
+     ],
+     "title": "EU AI Act Effective Dates: Compliance Phases 2024-2027",
+     "domain": "legiscope.com",
+     "number": 8,
+     "source_id": 40,
+     "published_at": null
+    }
+   ],
+   "review": {
+    "loop": 1,
+    "route": "human",
+    "claims": 22,
+    "issues": [
+     {
+      "reason": "The sources state the distinct rules for Annex III vs limited-risk applications depending on use case, but do not explicitly mention ambiguity for multi-purpose B2B products.",
+      "support": "partial",
+      "claim_id": "c22"
+     }
+    ],
+    "domains": [
+     "blckalpaca.at",
+     "concertocompliance.com",
+     "dilaig.com",
+     "legalithm.com",
+     "legiscope.com",
+     "llmsecurityreview.com",
+     "saas-review-hub.contentwave.net",
+     "tesseraai.cloud"
+    ],
+    "partial": 1,
+    "summary": "21 of 22 claims supported, 1 partially, 0 unsupported. Coverage 5/5 sub-questions; 8 distinct domains (target 4). Ready for human review.",
+    "targets": [],
+    "version": 2,
+    "coverage": {
+     "total": 5,
+     "covered": 5,
+     "uncovered": []
+    },
+    "max_loops": 2,
+    "supported": 21,
+    "min_domains": 4,
+    "unsupported": 0,
+    "distinct_domains": 8
+   },
+   "is_partial": false,
+   "partial_reason": null,
+   "status": "approved",
+   "trigger": "reviewer",
+   "human_comment": null,
+   "override_reason": null,
+   "tags": [
+    "EU AI Act",
+    "compliance",
+    "gemini-3.5-flash-lite"
+   ],
+   "created_at": "2026-12-09T18:22:31.755903+00:00",
+   "approved_at": "2026-12-09T18:28:42.677142+00:00"
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "type": "run.status",
+   "payload": {
+    "status": "planning"
+   },
+   "ts": "2026-12-09T18:19:22.216763+00:00"
+  },
+  {
+   "seq": 2,
+   "type": "node.started",
+   "payload": {
+    "node": "planner"
+   },
+   "ts": "2026-12-09T18:19:23.333843+00:00"
+  },
+  {
+   "seq": 3,
+   "type": "plan.ready",
+   "payload": {
+    "version": 1,
+    "estimate": {
+     "tokens": 96600,
+     "sources": 25,
+     "cost_usd": "0.36",
+     "llm_calls": 10,
+     "minutes_low": 2,
+     "minutes_high": 3,
+     "sub_questions": 5,
+     "tavily_credits": 15
+    },
+    "sub_questions": 5
+   },
+   "ts": "2026-12-09T18:19:34.523947+00:00"
+  },
+  {
+   "seq": 4,
+   "type": "node.finished",
+   "payload": {
+    "node": "planner"
+   },
+   "ts": "2026-12-09T18:19:34.529645+00:00"
+  },
+  {
+   "seq": 5,
+   "type": "run.status",
+   "payload": {
+    "status": "awaiting_plan_approval"
+   },
+   "ts": "2026-12-09T18:19:34.800731+00:00"
+  },
+  {
+   "seq": 6,
+   "type": "checkpoint.waiting",
+   "payload": {
+    "checkpoint": "plan",
+    "plan_version": 1
+   },
+   "ts": "2026-12-09T18:19:34.805559+00:00"
+  },
+  {
+   "seq": 7,
+   "type": "checkpoint.resolved",
+   "payload": {
+    "decision": "approve",
+    "checkpoint": "plan",
+    "plan_version": 1
+   },
+   "ts": "2026-12-09T18:19:45.075866+00:00"
+  },
+  {
+   "seq": 8,
+   "type": "run.status",
+   "payload": {
+    "status": "researching"
+   },
+   "ts": "2026-12-09T18:19:45.082024+00:00"
+  },
+  {
+   "seq": 9,
+   "type": "run.status",
+   "payload": {
+    "status": "researching"
+   },
+   "ts": "2026-12-09T18:19:45.903985+00:00"
+  },
+  {
+   "seq": 10,
+   "type": "node.queued",
+   "payload": {
+    "node": "researcher",
+    "sub_question_id": "sq1"
+   },
+   "ts": "2026-12-09T18:19:45.937103+00:00"
+  },
+  {
+   "seq": 11,
+   "type": "node.queued",
+   "payload": {
+    "node": "researcher",
+    "sub_question_id": "sq3"
+   },
+   "ts": "2026-12-09T18:19:45.969051+00:00"
+  },
+  {
+   "seq": 12,
+   "type": "node.queued",
+   "payload": {
+    "node": "researcher",
+    "sub_question_id": "sq2"
+   },
+   "ts": "2026-12-09T18:19:45.986224+00:00"
+  },
+  {
+   "seq": 13,
+   "type": "node.queued",
+   "payload": {
+    "node": "researcher",
+    "sub_question_id": "sq5"
+   },
+   "ts": "2026-12-09T18:19:45.994426+00:00"
+  },
+  {
+   "seq": 14,
+   "type": "node.started",
+   "payload": {
+    "node": "researcher",
+    "round": 0,
+    "sub_question_id": "sq1"
+   },
+   "ts": "2026-12-09T18:19:46.002646+00:00"
+  },
+  {
+   "seq": 15,
+   "type": "node.queued",
+   "payload": {
+    "node": "researcher",
+    "sub_question_id": "sq4"
+   },
+   "ts": "2026-12-09T18:19:46.008416+00:00"
+  },
+  {
+   "seq": 16,
+   "type": "node.started",
+   "payload": {
+    "node": "researcher",
+    "round": 0,
+    "sub_question_id": "sq3"
+   },
+   "ts": "2026-12-09T18:19:46.014772+00:00"
+  },
+  {
+   "seq": 17,
+   "type": "tool.call",
+   "payload": {
+    "ms": 4121,
+    "tool": "search",
+    "query": "EU AI Act risk classification B2B SaaS LLM",
+    "results": 8,
+    "sub_question_id": "sq1"
+   },
+   "ts": "2026-12-09T18:19:50.148271+00:00"
+  },
+  {
+   "seq": 18,
+   "type": "tool.call",
+   "payload": {
+    "ms": 4219,
+    "tool": "search",
+    "query": "EU AI Act exemptions for startups SMEs",
+    "results": 8,
+    "sub_question_id": "sq3"
+   },
+   "ts": "2026-12-09T18:19:50.259519+00:00"
+  },
+  {
+   "seq": 19,
+   "type": "tool.call",
+   "payload": {
+    "ms": 1560,
+    "tool": "search",
+    "query": "is third party LLM considered high risk EU AI Act",
+    "results": 8,
+    "sub_question_id": "sq1"
+   },
+   "ts": "2026-12-09T18:19:51.740614+00:00"
+  },
+  {
+   "seq": 20,
+   "type": "tool.call",
+   "payload": {
+    "ms": 2921,
+    "tool": "search",
+    "query": "EU AI Act SME support compliance grace period",
+    "results": 8,
+    "sub_question_id": "sq3"
+   },
+   "ts": "2026-12-09T18:19:53.216117+00:00"
+  },
+  {
+   "seq": 21,
+   "type": "tool.call",
+   "payload": {
+    "ms": 1651,
+    "tool": "extract",
+    "results": 5,
+    "sub_question_id": "sq3"
+   },
+   "ts": "2026-12-09T18:19:54.973697+00:00"
+  },
+  {
+   "seq": 22,
+   "type": "source.added",
+   "payload": {
+    "title": "EU AI Act for Startups and SMEs: Compliance Guide",
+    "domain": "legalithm.com",
+    "quality": 0.683,
+    "source_id": 25,
+    "sub_question_id": "sq3"
+   },
+   "ts": "2026-12-09T18:19:54.994397+00:00"
+  },
+  {
+   "seq": 23,
+   "type": "source.added",
+   "payload": {
+    "title": "EU AI Act for startups and SMEs \u2014 Guide 2026 | Conformy",
+    "domain": "conformy.io",
+    "quality": 0.679,
+    "source_id": 26,
+    "sub_question_id": "sq3"
+   },
+   "ts": "2026-12-09T18:19:54.998544+00:00"
+  },
+  {
+   "seq": 24,
+   "type": "source.added",
+   "payload": {
+    "title": "EU AI Act for Startups and SMEs: Simplified Obligations and Exemptions- DILAIG",
+    "domain": "dilaig.com",
+    "quality": 0.671,
+    "source_id": 27,
+    "sub_question_id": "sq3"
+   },
+   "ts": "2026-12-09T18:19:55.004524+00:00"
+  },
+  {
+   "seq": 25,
+   "type": "source.added",
+   "payload": {
+    "title": "EU AI Act impact on startups & SMEs: guide | Praxikon",
+    "domain": "praxikon.com",
+    "quality": 0.644,
+    "source_id": 28,
+    "sub_question_id": "sq3"
+   },
+   "ts": "2026-12-09T18:19:55.008592+00:00"
+  },
+  {
+   "seq": 26,
+   "type": "source.added",
+   "payload": {
+    "title": "Best EU AI Act compliance software for SMEs in 2026 \u2014 SetAIComply",
+    "domain": "setaicomply.com",
+    "quality": 0.637,
+    "source_id": 29,
+    "sub_question_id": "sq3"
+   },
+   "ts": "2026-12-09T18:19:55.011981+00:00"
+  },
+  {
+   "seq": 27,
+   "type": "tool.call",
+   "payload": {
+    "ms": 3912,
+    "tool": "extract",
+    "results": 5,
+    "sub_question_id": "sq1"
+   },
+   "ts": "2026-12-09T18:19:55.696288+00:00"
+  },
+  {
+   "seq": 28,
+   "type": "source.added",
+   "payload": {
+    "title": "AI Act LLM Inference: Compliance & Deployment Guide",
+    "domain": "tesseraai.cloud",
+    "quality": 0.68,
+    "source_id": 30,
+    "sub_question_id": "sq1"
+   },
+   "ts": "2026-12-09T18:19:55.717127+00:00"
+  },
+  {
+   "seq": 29,
+   "type": "source.added",
+   "payload": {
+    "title": "The EU AI Act: What It Means for Your Organization | EuLLM",
+    "domain": "eullm.eu",
+    "quality": 0.658,
+    "source_id": 31,
+    "sub_question_id": "sq1"
+   },
+   "ts": "2026-12-09T18:19:55.722705+00:00"
+  },
+  {
+   "seq": 30,
+   "type": "source.added",
+   "payload": {
+    "title": "Is your AI system high-risk under the EU AI Act? | Drel",
+    "domain": "drel.ai",
+    "quality": 0.649,
+    "source_id": 32,
+    "sub_question_id": "sq1"
+   },
+   "ts": "2026-12-09T18:19:55.727022+00:00"
+  },
+  {
+   "seq": 31,
+   "type": "source.added",
+   "payload": {
+    "title": "Eu Ai Act High Risk Classifier Oliver Schmidt Prietz by lawve-ai \u2014 AI Skill for Any LLM | TypingMind",
+    "domain": "typingmind.com",
+    "quality": 0.647,
+    "source_id": 33,
+    "sub_question_id": "sq1"
+   },
+   "ts": "2026-12-09T18:19:55.732579+00:00"
+  },
+  {
+   "seq": 32,
+   "type": "source.added",
+   "payload": {
+    "title": "EU AI Act Obligations for High-Risk LLM Applications \u00b7 LLM Security Review",
+    "domain": "llmsecurityreview.com",
+    "quality": 0.632,
+    "source_id": 34,
+    "sub_question_id": "sq1"
+   },
+   "ts": "2026-12-09T18:19:55.739683+00:00"
+  },
+  {
+   "seq": 33,
+   "type": "note.added",
+   "payload": {
+    "note_num": 101,
+    "source_id": 30,
+    "sub_question_id": "sq1"
+   },
+   "ts": "2026-12-09T18:20:11.656896+00:00"
+  },
+  {
+   "seq": 34,
+   "type": "note.added",
+   "payload": {
+    "note_num": 102,
+    "source_id": 30,
+    "sub_question_id": "sq1"
+   },
+   "ts": "2026-12-09T18:20:11.674582+00:00"
+  },
+  {
+   "seq": 35,
+   "type": "note.added",
+   "payload": {
+    "note_num": 103,
+    "source_id": 34,
+    "sub_question_id": "sq1"
+   },
+   "ts": "2026-12-09T18:20:11.686225+00:00"
+  },
+  {
+   "seq": 36,
+   "type": "node.finished",
+   "payload": {
+    "ms": 25687,
+    "node": "researcher",
+    "notes": 3,
+    "round": 0,
+    "sources": 5,
+    "sub_question_id": "sq1"
+   },
+   "ts": "2026-12-09T18:20:11.692517+00:00"
+  },
+  {
+   "seq": 37,
+   "type": "node.started",
+   "payload": {
+    "node": "researcher",
+    "round": 0,
+    "sub_question_id": "sq2"
+   },
+   "ts": "2026-12-09T18:20:11.726734+00:00"
+  },
+  {
+   "seq": 38,
+   "type": "tool.call",
+   "payload": {
+    "ms": 1356,
+    "tool": "search",
+    "query": "EU AI Act transparency obligations limited risk AI",
+    "results": 8,
+    "sub_question_id": "sq2"
+   },
+   "ts": "2026-12-09T18:20:13.114230+00:00"
+  },
+  {
+   "seq": 39,
+   "type": "tool.call",
+   "payload": {
+    "ms": 1721,
+    "tool": "search",
+    "query": "General purpose AI model requirements EU AI Act 2024",
+    "results": 8,
+    "sub_question_id": "sq2"
+   },
+   "ts": "2026-12-09T18:20:14.855757+00:00"
+  },
+  {
+   "seq": 40,
+   "type": "tool.call",
+   "payload": {
+    "ms": 2601,
+    "tool": "extract",
+    "results": 4,
+    "sub_question_id": "sq2"
+   },
+   "ts": "2026-12-09T18:20:17.478792+00:00"
+  },
+  {
+   "seq": 41,
+   "type": "source.added",
+   "payload": {
+    "title": "Navigating the AI Act | Shaping Europe\u2019s digital future",
+    "domain": "digital-strategy.ec.europa.eu",
+    "quality": 0.748,
+    "source_id": 35,
+    "sub_question_id": "sq2"
+   },
+   "ts": "2026-12-09T18:20:17.492315+00:00"
+  },
+  {
+   "seq": 42,
+   "type": "source.added",
+   "payload": {
+    "title": "Limited-Risk AI: Article 50 Transparency Obligations",
+    "domain": "confir.eu",
+    "quality": 0.71,
+    "source_id": 36,
+    "sub_question_id": "sq2"
+   },
+   "ts": "2026-12-09T18:20:17.496278+00:00"
+  },
+  {
+   "seq": 43,
+   "type": "source.added",
+   "payload": {
+    "title": "Article 50 EU AI Act: An Overview of the Transparency Obligations",
+    "domain": "blckalpaca.at",
+    "quality": 0.707,
+    "source_id": 37,
+    "sub_question_id": "sq2"
+   },
+   "ts": "2026-12-09T18:20:17.500414+00:00"
+  },
+  {
+   "seq": 44,
+   "type": "source.added",
+   "payload": {
+    "title": "EU AI Act Risk Tiers Explained | Montro",
+    "domain": "montro.io",
+    "quality": 0.705,
+    "source_id": 38,
+    "sub_question_id": "sq2"
+   },
+   "ts": "2026-12-09T18:20:17.504337+00:00"
+  },
+  {
+   "seq": 45,
+   "type": "note.added",
+   "payload": {
+    "note_num": 201,
+    "source_id": 37,
+    "sub_question_id": "sq2"
+   },
+   "ts": "2026-12-09T18:20:27.205793+00:00"
+  },
+  {
+   "seq": 46,
+   "type": "note.added",
+   "payload": {
+    "note_num": 202,
+    "source_id": 37,
+    "sub_question_id": "sq2"
+   },
+   "ts": "2026-12-09T18:20:27.212312+00:00"
+  },
+  {
+   "seq": 47,
+   "type": "node.finished",
+   "payload": {
+    "ms": 15491,
+    "node": "researcher",
+    "notes": 2,
+    "round": 0,
+    "sources": 4,
+    "sub_question_id": "sq2"
+   },
+   "ts": "2026-12-09T18:20:27.219020+00:00"
+  },
+  {
+   "seq": 48,
+   "type": "node.started",
+   "payload": {
+    "node": "researcher",
+    "round": 0,
+    "sub_question_id": "sq5"
+   },
+   "ts": "2026-12-09T18:20:27.233825+00:00"
+  },
+  {
+   "seq": 49,
+   "type": "tool.call",
+   "payload": {
+    "ms": 2163,
+    "tool": "search",
+    "query": "EU AI Act technical documentation requirements for startups",
+    "results": 8,
+    "sub_question_id": "sq5"
+   },
+   "ts": "2026-12-09T18:20:29.415291+00:00"
+  },
+  {
+   "seq": 50,
+   "type": "note.added",
+   "payload": {
+    "note_num": 301,
+    "source_id": 25,
+    "sub_question_id": "sq3"
+   },
+   "ts": "2026-12-09T18:20:29.551292+00:00"
+  },
+  {
+   "seq": 51,
+   "type": "note.added",
+   "payload": {
+    "note_num": 302,
+    "source_id": 25,
+    "sub_question_id": "sq3"
+   },
+   "ts": "2026-12-09T18:20:29.556131+00:00"
+  },
+  {
+   "seq": 52,
+   "type": "note.added",
+   "payload": {
+    "note_num": 303,
+    "source_id": 27,
+    "sub_question_id": "sq3"
+   },
+   "ts": "2026-12-09T18:20:29.561577+00:00"
+  },
+  {
+   "seq": 53,
+   "type": "note.added",
+   "payload": {
+    "note_num": 304,
+    "source_id": 27,
+    "sub_question_id": "sq3"
+   },
+   "ts": "2026-12-09T18:20:29.567312+00:00"
+  },
+  {
+   "seq": 54,
+   "type": "node.finished",
+   "payload": {
+    "ms": 43563,
+    "node": "researcher",
+    "notes": 4,
+    "round": 0,
+    "sources": 5,
+    "sub_question_id": "sq3"
+   },
+   "ts": "2026-12-09T18:20:29.572386+00:00"
+  },
+  {
+   "seq": 55,
+   "type": "node.started",
+   "payload": {
+    "node": "researcher",
+    "round": 0,
+    "sub_question_id": "sq4"
+   },
+   "ts": "2026-12-09T18:20:29.583109+00:00"
+  },
+  {
+   "seq": 56,
+   "type": "tool.call",
+   "payload": {
+    "ms": 1335,
+    "tool": "search",
+    "query": "how SaaS companies prepare for EU AI Act compliance",
+    "results": 8,
+    "sub_question_id": "sq5"
+   },
+   "ts": "2026-12-09T18:20:30.786032+00:00"
+  },
+  {
+   "seq": 57,
+   "type": "tool.call",
+   "payload": {
+    "ms": 2366,
+    "tool": "search",
+    "query": "EU AI Act penalties fines non compliance SaaS",
+    "results": 8,
+    "sub_question_id": "sq4"
+   },
+   "ts": "2026-12-09T18:20:31.964816+00:00"
+  },
+  {
+   "seq": 58,
+   "type": "tool.call",
+   "payload": {
+    "ms": 1278,
+    "tool": "search",
+    "query": "EU AI Act enforcement timeline effective dates",
+    "results": 8,
+    "sub_question_id": "sq4"
+   },
+   "ts": "2026-12-09T18:20:33.258176+00:00"
+  },
+  {
+   "seq": 59,
+   "type": "tool.call",
+   "payload": {
+    "ms": 1314,
+    "tool": "extract",
+    "results": 5,
+    "sub_question_id": "sq4"
+   },
+   "ts": "2026-12-09T18:20:34.592267+00:00"
+  },
+  {
+   "seq": 60,
+   "type": "source.added",
+   "payload": {
+    "title": "EU AI Act timeline and deadlines, as amended in 2026 \u00b7 EUCompliance",
+    "domain": "eucompliance.org",
+    "quality": 0.711,
+    "source_id": 39,
+    "sub_question_id": "sq4"
+   },
+   "ts": "2026-12-09T18:20:34.606931+00:00"
+  },
+  {
+   "seq": 61,
+   "type": "source.added",
+   "payload": {
+    "title": "EU AI Act Effective Dates: Compliance Phases 2024-2027",
+    "domain": "legiscope.com",
+    "quality": 0.71,
+    "source_id": 40,
+    "sub_question_id": "sq4"
+   },
+   "ts": "2026-12-09T18:20:34.611837+00:00"
+  },
+  {
+   "seq": 62,
+   "type": "source.added",
+   "payload": {
+    "title": "EU AI Act Timeline: Key Dates and Deadlines | SysArt",
+    "domain": "sysart.consulting",
+    "quality": 0.708,
+    "source_id": 41,
+    "sub_question_id": "sq4"
+   },
+   "ts": "2026-12-09T18:20:34.617289+00:00"
+  },
+  {
+   "seq": 63,
+   "type": "source.added",
+   "payload": {
+    "title": "EU AI Act Enforcement Deadlines (2026) \u2014 Verified Deadlines & Replacements | AgenticPress",
+    "domain": "agenticpress.org",
+    "quality": 0.707,
+    "source_id": 42,
+    "sub_question_id": "sq4"
+   },
+   "ts": "2026-12-09T18:20:34.621671+00:00"
+  },
+  {
+   "seq": 64,
+   "type": "source.added",
+   "payload": {
+    "title": "EU AI Act timeline, with the AI Omnibus changes | SoftAdvice",
+    "domain": "softadvice.eu",
+    "quality": 0.706,
+    "source_id": 43,
+    "sub_question_id": "sq4"
+   },
+   "ts": "2026-12-09T18:20:34.627028+00:00"
+  },
+  {
+   "seq": 65,
+   "type": "tool.call",
+   "payload": {
+    "ms": 3885,
+    "tool": "extract",
+    "results": 4,
+    "sub_question_id": "sq5"
+   },
+   "ts": "2026-12-09T18:20:34.730496+00:00"
+  },
+  {
+   "seq": 66,
+   "type": "source.added",
+   "payload": {
+    "title": "EU AI Act: How SaaS Vendors Should Prepare | SaaS Review Hub",
+    "domain": "saas-review-hub.contentwave.net",
+    "quality": 0.705,
+    "source_id": 44,
+    "sub_question_id": "sq5"
+   },
+   "ts": "2026-12-09T18:20:34.753093+00:00"
+  },
+  {
+   "seq": 67,
+   "type": "source.added",
+   "payload": {
+    "title": "EU AI Act Compliance for SaaS: What Founders Need to Do in 2026 | European SaaS",
+    "domain": "european-saas.eu",
+    "quality": 0.699,
+    "source_id": 45,
+    "sub_question_id": "sq5"
+   },
+   "ts": "2026-12-09T18:20:34.758073+00:00"
+  },
+  {
+   "seq": 68,
+   "type": "source.added",
+   "payload": {
+    "title": "EU AI Act Compliance Guide for SaaS: What Businesses Must Do Before August 2026 | Promact Infotech",
+    "domain": "promactinfo.com",
+    "quality": 0.694,
+    "source_id": 46,
+    "sub_question_id": "sq5"
+   },
+   "ts": "2026-12-09T18:20:34.767202+00:00"
+  },
+  {
+   "seq": 69,
+   "type": "source.added",
+   "payload": {
+    "title": "EU AI Act Compliance for SaaS: Risk Tiers, Timeline, and What to Do Now | Concerto Compliance Blog",
+    "domain": "concertocompliance.com",
+    "quality": 0.686,
+    "source_id": 47,
+    "sub_question_id": "sq5"
+   },
+   "ts": "2026-12-09T18:20:34.771545+00:00"
+  },
+  {
+   "seq": 70,
+   "type": "note.added",
+   "payload": {
+    "note_num": 401,
+    "source_id": 40,
+    "sub_question_id": "sq4"
+   },
+   "ts": "2026-12-09T18:20:38.762820+00:00"
+  },
+  {
+   "seq": 71,
+   "type": "note.added",
+   "payload": {
+    "note_num": 402,
+    "source_id": 40,
+    "sub_question_id": "sq4"
+   },
+   "ts": "2026-12-09T18:20:38.768653+00:00"
+  },
+  {
+   "seq": 72,
+   "type": "note.added",
+   "payload": {
+    "note_num": 403,
+    "source_id": 40,
+    "sub_question_id": "sq4"
+   },
+   "ts": "2026-12-09T18:20:38.775423+00:00"
+  },
+  {
+   "seq": 73,
+   "type": "node.finished",
+   "payload": {
+    "ms": 9193,
+    "node": "researcher",
+    "notes": 3,
+    "round": 0,
+    "sources": 5,
+    "sub_question_id": "sq4"
+   },
+   "ts": "2026-12-09T18:20:38.781224+00:00"
+  },
+  {
+   "seq": 74,
+   "type": "note.added",
+   "payload": {
+    "note_num": 501,
+    "source_id": 44,
+    "sub_question_id": "sq5"
+   },
+   "ts": "2026-12-09T18:21:05.421895+00:00"
+  },
+  {
+   "seq": 75,
+   "type": "note.added",
+   "payload": {
+    "note_num": 502,
+    "source_id": 44,
+    "sub_question_id": "sq5"
+   },
+   "ts": "2026-12-09T18:21:05.428935+00:00"
+  },
+  {
+   "seq": 76,
+   "type": "note.added",
+   "payload": {
+    "note_num": 503,
+    "source_id": 47,
+    "sub_question_id": "sq5"
+   },
+   "ts": "2026-12-09T18:21:05.437283+00:00"
+  },
+  {
+   "seq": 77,
+   "type": "node.finished",
+   "payload": {
+    "ms": 38211,
+    "node": "researcher",
+    "notes": 3,
+    "round": 0,
+    "sources": 4,
+    "sub_question_id": "sq5"
+   },
+   "ts": "2026-12-09T18:21:05.445162+00:00"
+  },
+  {
+   "seq": 78,
+   "type": "run.status",
+   "payload": {
+    "status": "writing"
+   },
+   "ts": "2026-12-09T18:21:05.476520+00:00"
+  },
+  {
+   "seq": 79,
+   "type": "node.started",
+   "payload": {
+    "node": "writer"
+   },
+   "ts": "2026-12-09T18:21:05.510052+00:00"
+  },
+  {
+   "seq": 80,
+   "type": "report.draft",
+   "payload": {
+    "claims": 15,
+    "trigger": "initial",
+    "version": 1,
+    "dropped_citations": 0
+   },
+   "ts": "2026-12-09T18:21:51.482936+00:00"
+  },
+  {
+   "seq": 81,
+   "type": "node.finished",
+   "payload": {
+    "node": "writer",
+    "version": 1
+   },
+   "ts": "2026-12-09T18:21:51.488399+00:00"
+  },
+  {
+   "seq": 82,
+   "type": "run.status",
+   "payload": {
+    "status": "reviewing"
+   },
+   "ts": "2026-12-09T18:21:51.503529+00:00"
+  },
+  {
+   "seq": 83,
+   "type": "node.started",
+   "payload": {
+    "node": "reviewer",
+    "version": 1
+   },
+   "ts": "2026-12-09T18:21:51.518489+00:00"
+  },
+  {
+   "seq": 84,
+   "type": "review.result",
+   "payload": {
+    "loop": 1,
+    "route": "writer",
+    "partial": 1,
+    "version": 1,
+    "coverage": "5/5",
+    "max_loops": 2,
+    "supported": 13,
+    "unsupported": 1,
+    "distinct_domains": 8
+   },
+   "ts": "2026-12-09T18:22:20.488424+00:00"
+  },
+  {
+   "seq": 85,
+   "type": "node.finished",
+   "payload": {
+    "node": "reviewer",
+    "route": "writer"
+   },
+   "ts": "2026-12-09T18:22:20.493200+00:00"
+  },
+  {
+   "seq": 86,
+   "type": "run.status",
+   "payload": {
+    "status": "writing"
+   },
+   "ts": "2026-12-09T18:22:20.509873+00:00"
+  },
+  {
+   "seq": 87,
+   "type": "node.started",
+   "payload": {
+    "node": "writer"
+   },
+   "ts": "2026-12-09T18:22:20.526361+00:00"
+  },
+  {
+   "seq": 88,
+   "type": "report.draft",
+   "payload": {
+    "claims": 22,
+    "trigger": "reviewer",
+    "version": 2,
+    "dropped_citations": 0
+   },
+   "ts": "2026-12-09T18:22:31.775738+00:00"
+  },
+  {
+   "seq": 89,
+   "type": "node.finished",
+   "payload": {
+    "node": "writer",
+    "version": 2
+   },
+   "ts": "2026-12-09T18:22:31.784580+00:00"
+  },
+  {
+   "seq": 90,
+   "type": "run.status",
+   "payload": {
+    "status": "reviewing"
+   },
+   "ts": "2026-12-09T18:22:31.806803+00:00"
+  },
+  {
+   "seq": 91,
+   "type": "node.started",
+   "payload": {
+    "node": "reviewer",
+    "version": 2
+   },
+   "ts": "2026-12-09T18:22:31.834808+00:00"
+  },
+  {
+   "seq": 92,
+   "type": "run.resumed",
+   "payload": {
+    "from": [
+     "reviewer"
+    ]
+   },
+   "ts": "2026-12-09T18:26:05.536649+00:00"
+  },
+  {
+   "seq": 93,
+   "type": "run.status",
+   "payload": {
+    "status": "reviewing"
+   },
+   "ts": "2026-12-09T18:26:05.568444+00:00"
+  },
+  {
+   "seq": 94,
+   "type": "node.started",
+   "payload": {
+    "node": "reviewer",
+    "version": 2
+   },
+   "ts": "2026-12-09T18:26:05.601195+00:00"
+  },
+  {
+   "seq": 95,
+   "type": "run.resumed",
+   "payload": {
+    "from": [
+     "reviewer"
+    ]
+   },
+   "ts": "2026-12-09T18:28:07.945444+00:00"
+  },
+  {
+   "seq": 96,
+   "type": "run.status",
+   "payload": {
+    "status": "reviewing"
+   },
+   "ts": "2026-12-09T18:28:07.960701+00:00"
+  },
+  {
+   "seq": 97,
+   "type": "node.started",
+   "payload": {
+    "node": "reviewer",
+    "version": 2
+   },
+   "ts": "2026-12-09T18:28:07.971405+00:00"
+  },
+  {
+   "seq": 98,
+   "type": "review.result",
+   "payload": {
+    "loop": 1,
+    "route": "human",
+    "partial": 1,
+    "version": 2,
+    "coverage": "5/5",
+    "max_loops": 2,
+    "supported": 21,
+    "unsupported": 0,
+    "distinct_domains": 8
+   },
+   "ts": "2026-12-09T18:28:22.196443+00:00"
+  },
+  {
+   "seq": 99,
+   "type": "node.finished",
+   "payload": {
+    "node": "reviewer",
+    "route": "human"
+   },
+   "ts": "2026-12-09T18:28:22.200956+00:00"
+  },
+  {
+   "seq": 100,
+   "type": "run.status",
+   "payload": {
+    "status": "awaiting_report_approval"
+   },
+   "ts": "2026-12-09T18:28:22.572163+00:00"
+  },
+  {
+   "seq": 101,
+   "type": "checkpoint.waiting",
+   "payload": {
+    "version": 2,
+    "checkpoint": "report"
+   },
+   "ts": "2026-12-09T18:28:22.575957+00:00"
+  },
+  {
+   "seq": 102,
+   "type": "checkpoint.resolved",
+   "payload": {
+    "version": 2,
+    "decision": "approve",
+    "checkpoint": "report"
+   },
+   "ts": "2026-12-09T18:28:42.689435+00:00"
+  },
+  {
+   "seq": 103,
+   "type": "run.status",
+   "payload": {
+    "status": "approved"
+   },
+   "ts": "2026-12-09T18:28:43.682533+00:00"
+  },
+  {
+   "seq": 104,
+   "type": "node.finished",
+   "payload": {
+    "node": "finalize",
+    "outcome": "approved"
+   },
+   "ts": "2026-12-09T18:28:43.686152+00:00"
+  }
+ ],
+ "note": "A real run: Gemini (gemini-3.5-flash-lite) and Tavily web search, both checkpoints approved by a person in the UI on 2026-12-09."
+}

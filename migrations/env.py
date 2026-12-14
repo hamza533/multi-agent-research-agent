@@ -9,7 +9,8 @@ from app.config import get_settings
 
 config = context.config
 if config.config_file_name is not None:
-    fileConfig(config.config_file_name)
+    # Keep the app's loggers: migrations also run in-process (tests, eval).
+    fileConfig(config.config_file_name, disable_existing_loggers=False)
 
 from app import models  # noqa: E402,F401  (registers the tables on Base.metadata)
 from app.db import Base  # noqa: E402

@@ -43,3 +43,4 @@ Thumbs.db
 # Eval harness checks with mocks (real results and cache are committed)
 eval/cache-mock/
 eval/results-mock.*
+eval/cache-debug/
