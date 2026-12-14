@@ -35,8 +35,10 @@ services:
         value: gemini
       - key: SEARCH_PROVIDER
         value: tavily
+      # Flash-Lite: free keys allow only 20 requests a day for gemini-3.6-flash (a quick run is ~9).
+      # Cost estimates still use the Flash list prices (app/config.py), so the caps err on the safe side.
       - key: LLM_MODEL
-        value: gemini-3.6-flash
+        value: gemini-3.5-flash-lite
       - key: LLM_MAX_RPM
         value: "8"
       - key: RESEARCH_CONCURRENCY
