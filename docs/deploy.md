@@ -26,6 +26,13 @@ The production profile for a client (Azure Container Apps, separate worker, Key 
    ```bash
    DATABASE_URL='postgresql://…neon…' DEMO_MODE=true uv run python -m app.seed
    ```
+   No uv on the machine? Put `DATABASE_URL=…` in a git-ignored `.env.neon` and use the API image
+   (`docker compose build api` first); the image also runs the migrations, so this works before
+   the first Render deploy too:
+   ```bash
+   docker run --rm --env-file .env.neon -e DEMO_MODE=true research-agent-api:dev \
+     sh -c "alembic upgrade head && python -m app.seed"
+   ```
 
 ## 3. Vercel (UI)
 1. New project → this repository → **Root directory `ui`** (framework: Next.js).
@@ -44,9 +51,10 @@ The production profile for a client (Azure Container Apps, separate worker, Key 
   lease expires and the next wake-up resumes the run from its last checkpoint. Researchers that
   had finished are not repeated.
 - **Gemini free tier**: ~10 requests a minute; `LLM_MAX_RPM=8` keeps headroom. Some keys also have a
-  daily cap of 20 requests per model, which a quick run (~9 calls) uses up quickly: for the demo set
-  `LLM_MODEL` to a Flash-Lite model (the evaluation used `gemini-3.5-flash-lite`) or use a paid key. Free-tier data may be used by Google, so the demo is
-  for public, non-sensitive topics only.
+  daily cap of 20 requests per model, which a quick run (~9 calls) uses up quickly, so `render.yaml`
+  sets `LLM_MODEL` to `gemini-3.5-flash-lite` (the model the evaluation used). With a paid key you
+  can switch it back to `gemini-3.6-flash` in the Render dashboard. Free-tier data may be used by
+  Google, so the demo is for public, non-sensitive topics only.
 - **Tavily free tier**: 1,000 credits a month; a quick run uses ~8, a standard run ~15–30.
 - **Langfuse Hobby**: 50k units a month; a quick run is ~20 units (measured), a standard run ~35–50.
 - **Vercel Hobby** is for personal, non-commercial use: client deployments go on the client's plan.
