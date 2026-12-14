@@ -1,0 +1,17 @@
+{
+  "voice": "Sulafat",
+  "model": "gemini-3.1-flash-tts-preview",
+  "style": "Read this as the narrator of a polished product film. Warm, friendly and confident, like a trusted colleague; natural pace, not slow; gentle smile in the voice; no dramatic pauses.",
+  "lines": [
+    { "id": "01-problem", "text": "Good research eats up days: dozens of tabs, scattered notes, and no quick way to tell which claims are really backed up." },
+    { "id": "02-meet", "text": "Meet Scout Research." },
+    { "id": "03-ask", "text": "Tell it what you need to know, and who the report is for." },
+    { "id": "04-plan", "text": "It drafts a research plan first, so you can adjust it before any work begins." },
+    { "id": "05-agents", "text": "Then a team of AI agents gets to work. Researchers search the web side by side, saving sources and exact quotes." },
+    { "id": "06-write", "text": "A writer turns their notes into a report, with sources cited line by line." },
+    { "id": "07-review", "text": "A reviewer agent fact-checks every claim, and sends weak spots back for another pass." },
+    { "id": "08-approve", "text": "Nothing is final until you approve it. Then download a polished PDF, ready to share." },
+    { "id": "09-outcome", "text": "Research reports in minutes, not days. Sourced, fact-checked, and approved by you." },
+    { "id": "10-brand", "text": "Scout Research. Research you can check." }
+  ]
+}

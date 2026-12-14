@@ -20,7 +20,7 @@
 ### Next steps for the owner
 1. **Live demo:** Neon + Render + Vercel projects (docs/deploy.md), then link it in the README. Use a
    Flash-Lite model or a paid key (see "Free-tier notes" there).
-2. **Demo GIF and 60–90 s video**, recorded from the live demo.
+2. Product film and showcase screenshots: done (`showcase/portfolio/`). Optional: re-render the film after the demo is live if the URL should appear in it.
 3. Optional: make the GitHub repo public (CodeQL then runs); SMTP (Gmail app password) to test real
    email delivery; export the Stitch screens (.zip) into docs/ui/ for reference.
 
@@ -76,7 +76,7 @@ docker compose exec api python -m app.cli create-admin      # prompts for email 
 - [x] `docker compose up` works on a clean machine.
 - [x] Evaluation numbers in the README (from eval/results.md).
 - [x] CI is green (GitHub Actions on the private repo).
-- [ ] Demo GIF and 60–90 s video – owner.
+- [x] Product film (64 s, narrated) and showcase screenshots in `showcase/portfolio/`.
 - [~] Live demo deployed in demo mode – guide and `render.yaml` ready; needs the owner's Neon/Render/Vercel accounts.
 - [x] Upwork case study drafted (docs/case-study.md) with the eval numbers.
 
@@ -87,3 +87,4 @@ docker compose exec api python -m app.cli create-admin      # prompts for email 
 - 2026-12-04 – Claude Code (desktop) – M7–M9: Langfuse generation spans + tracing test, eval harness (15 topics, 10 planted drafts, cache), demo seed + example gallery, render.yaml, deploy guide, Azure Bicep (validated), README, CHANGELOG 0.1.0; private GitHub repo created and pushed.
 - 2026-12-06 – Claude Code (desktop) – Real eval (Gemini Flash-Lite + Tavily): 15/15 approved, 100% citation validity, 80.6% claim support, 10/10 planted errors; Langfuse Cloud trace verified. Found and fixed: daily-quota 429s retried for minutes, dropped connections not retried, Alembic silencing app logs, and prompt order-dependence that broke cache replay (now verified identical with no keys). Laptop sleep paused two runs.
 - 2026-12-09 – Claude Code (desktop) – Two real reports run through the UI (vector DB comparison on gemini-3.6-flash with a human change request and two reviewer loops; EU AI Act overview on Flash-Lite), exported as the example gallery, real screenshots in the README. Found and fixed: the plan page didn't update live when the planner took longer than the page load (e2e now uses a mock LLM delay to cover it).
+- 2026-12-11 – Claude Code (desktop) – Showcase: a fresh real run captured as a time-lapse, eight 4K screenshots as a fictional user, and a 64 s narrated Remotion film (Gemini TTS, Mixkit SFX) in `showcase/`, reviewed by an independent subagent. Run bf338f4c (capture run) is left waiting for report approval.

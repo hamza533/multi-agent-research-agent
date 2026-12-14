@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 ### Added
+- Showcase package (`showcase/portfolio/`): a 64-second narrated product film built from real runs, its
+  thumbnail and eight 4K screenshots; sources for the capture script and the Remotion film.
 - Example gallery from two real runs (vector databases comparison, EU AI Act overview) and README
   screenshots from real data (`ui/scripts/screenshots.mjs`).
 - Evaluation results with real Gemini + Tavily: 15/15 reports approved, 100% citation validity,
