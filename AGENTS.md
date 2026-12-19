@@ -92,3 +92,7 @@ docs/            SPEC, CONVENTIONS, PROGRESS, DECISIONS, architecture, api, ui/
 - Session cookies are SameSite=Lax and first-party because the UI proxies `/api/*` to the API
   (Next.js rewrite). Calling the API origin directly from the browser will not send the cookie.
 - Host ports 3000/5432/8000 are often taken; compose publishes UI 3030, API 8030, Postgres 55462.
+
+## Public-facing docs
+
+README.md and docs/case-study.md are read by recruiters and clients. Keep them to what the project does and what it has proven. Open items, known limits, pending evaluations and next steps go in docs/PROGRESS.md (section "Open items and known limits"), not in the README or the case study.

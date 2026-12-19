@@ -88,3 +88,20 @@ docker compose exec api python -m app.cli create-admin      # prompts for email 
 - 2026-12-06 – Claude Code (desktop) – Real eval (Gemini Flash-Lite + Tavily): 15/15 approved, 100% citation validity, 80.6% claim support, 10/10 planted errors; Langfuse Cloud trace verified. Found and fixed: daily-quota 429s retried for minutes, dropped connections not retried, Alembic silencing app logs, and prompt order-dependence that broke cache replay (now verified identical with no keys). Laptop sleep paused two runs.
 - 2026-12-09 – Claude Code (desktop) – Two real reports run through the UI (vector DB comparison on gemini-3.6-flash with a human change request and two reviewer loops; EU AI Act overview on Flash-Lite), exported as the example gallery, real screenshots in the README. Found and fixed: the plan page didn't update live when the planner took longer than the page load (e2e now uses a mock LLM delay to cover it).
 - 2026-12-11 – Claude Code (desktop) – Showcase: a fresh real run captured as a time-lapse, eight 4K screenshots as a fictional user, and a 64 s narrated Remotion film (Gemini TTS, Mixkit SFX) in `showcase/`, reviewed by an independent subagent. Run bf338f4c (capture run) is left waiting for report approval.
+
+## Open items and known limits
+
+Moved out of the public README and case study on 2026-12-19, so those stay focused on what the project does and has proven. Keep this list current; it is for development, not for readers of the README.
+
+### From README: Limitations & next steps
+
+- The evaluation ran at quick depth on Flash-Lite (free-tier quota); a standard-depth run on the
+  default model needs a paid key.
+- Paywalled and login-only sources are out of scope; PDFs behind authentication too.
+- DOCX and Google Docs export (Markdown and PDF cover it today).
+- Scheduled / recurring research, team workspaces and sharing links.
+- A KEDA rule to scale the worker to zero between runs.
+
+### From docs/case-study.md: Limits and next steps
+
+The evaluation ran at quick depth on Gemini Flash-Lite because of free-tier quotas; standard depth on the default model needs a paid key. No paywalled or login-only sources; no scheduled research or team workspaces yet.

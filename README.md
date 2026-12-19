@@ -182,13 +182,5 @@ managed identity and Key Vault references (no secrets in settings), TLS to Postg
 ingress, Argon2 + CSRF + roles, untrusted web content sanitised and wrapped before any prompt,
 non-root pinned images scanned in CI.
 
-## Limitations & next steps
-- The evaluation ran at quick depth on Flash-Lite (free-tier quota); a standard-depth run on the
-  default model needs a paid key.
-- Paywalled and login-only sources are out of scope; PDFs behind authentication too.
-- DOCX and Google Docs export (Markdown and PDF cover it today).
-- Scheduled / recurring research, team workspaces and sharing links.
-- A KEDA rule to scale the worker to zero between runs.
-
 ## License
 [MIT](LICENSE)
